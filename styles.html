@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCALE, style tests</title><meta name="description" content="The pixel style tried on video, project imagery, research thumbnails, brand colours and new photography.">
+<link rel="stylesheet" href="shared/tabs.css?v=cf353481"><link rel="stylesheet" href="styles/styles.css?v=cf353481"></head><body>
+<nav id="tabs"></nav>
+<div id="bar" role="group" aria-label="Style for every picture on the page"></div>
+<main>
+<section id="motion"><figure class="hero"><canvas data-v="wind"></canvas><figcaption>Wind turbines, 8 second loop. The highlights follow each hub and blade tip.</figcaption></figure>
+<div class="three"><figure><canvas data-v="brain"></canvas><figcaption>Brain scan</figcaption></figure><figure><canvas data-v="dish"></canvas><figcaption>Radio dish</figcaption></figure><figure><canvas data-v="space"></canvas><figcaption>Space station</figcaption></figure></div></section>
+<section id="stills"><h1>Project imagery</h1><p>The same treatment on stills from the SCALE project. Press any picture to see the photo underneath.</p><div class="three" id="s-stills"></div></section>
+<section id="thumbs"><h1>Research thumbnails</h1><p>Bigger dots, so each paper reads as one bold shape at list size. These have their own controls.</p><div class="opts" id="t-opts"></div><div class="four" id="s-steps"></div><h2>On the papers page</h2><div class="four" id="s-papers"></div><h2>At list size</h2><ul id="s-list"></ul></section>
+<section id="colour"><h1>Colour system</h1><p>Each part of the brand gets its own field colour, at two volumes. Quiet blends five tones and suits photography. Loud is four flat colours for thumbnails, social and campaigns.</p><div class="two wide" id="s-system"></div>
+<ul class="rules"><li>The darkest tone is always the field, so the background alone tells you which part of Scale you’re in.</li><li>Every palette ends in a warm cream. That’s what keeps six colours looking like one family.</li><li>The highlight only ever marks what the model is looking at: a joint, a fracture, a hub. It’s never decoration.</li></ul></section>
+<section id="photo"><h1>Photography</h1><p>These are the same pictures at thumbnail size. The top row still reads, the bottom row turns to noise.</p><div class="three" id="s-good"></div><div class="three" id="s-bad"></div>
+<ul class="rules"><li>One subject you can name in a word.</li><li>Pale subject, near-black empty background.</li><li>Light from one side, so there are three clear tones.</li><li>Cropped close, touching at least one edge.</li></ul>
+<h2>Try a photo</h2><p>Drop in a picture from ChatGPT to see it in the style. It isn’t uploaded anywhere.</p><label id="drop"><input type="file" accept="image/*"><span>Choose or drop a photo</span></label><div class="three" id="s-try" hidden></div>
+<h2>Ten to make next</h2><p>Copy a prompt into ChatGPT. They all share the same lighting and framing, so the set matches.</p><ol id="s-prompts"></ol></section>
+</main>
+<script>window.V='?v=cf353481'</script>
+<script src="shared/tabs.js?v=cf353481"></script><script src="shared/palettes.js?v=cf353481"></script><script src="panel/tiles.js?v=cf353481"></script><script src="icons/engine.js?v=cf353481"></script><script src="styles/pix.js?v=cf353481"></script><script src="styles/data.js?v=cf353481"></script><script src="styles/wind.js?v=cf353481"></script><script src="styles/app.js?v=cf353481"></script></body></html>
