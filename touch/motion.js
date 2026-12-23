@@ -5,7 +5,7 @@ const MOVE={aspect:16/9,follow:true,ignore:null};
 const stage=document.querySelector('#stage'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const B=window.BOT,T3=B.THREE,S=B.S,O=S.m,ss=B.ss,V=(x=0,y=0,z=0)=>new T3.Vector3(x,y,z);
 /* ---------- what he notices ---------- */
-const M={u:.3,v:.3,on:false,last:-99,speed:0,tap:false,grab:false,beat:0},now=()=>performance.now()/1000;let pu=0,pv=0,pt=0;
+const M={u:.3,v:.3,on:false,last:-99,speed:0,tap:false,grab:false,beat:0,aim:false},now=()=>performance.now()/1000;let pu=0,pv=0,pt=0;
 const note=e=>{if(MOVE.ignore&&MOVE.ignore(e)){M.on=false;return}const r=stage.getBoundingClientRect(),t=now(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(M.on){const d=Math.max(.008,t-pt);M.speed=Math.max(M.speed,Math.min(6,Math.hypot((u-pu)*MOVE.aspect,v-pv)/d))}pu=u;pv=v;pt=t;M.u=u;M.v=v;M.on=true;M.last=t};
 /* listened for on the window, so page content can sit on top and he still sees the cursor */
 /* left button taps with the index finger, right button grabs (or Control-click, as on a Mac) */
@@ -13,7 +13,7 @@ const press=e=>{if(!M.on)return;const b=e.buttons,ctrl=(b&1)&&e.ctrlKey,tap=!!(b
 addEventListener('pointermove',e=>{note(e);press(e)},{passive:true});addEventListener('pointerdown',e=>{note(e);press(e)},{passive:true});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{M.tap=M.grab=false;M.last=now()},{passive:true});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
-document.documentElement.addEventListener('pointerleave',()=>{M.on=false});addEventListener('blur',()=>{M.tap=M.grab=false});
+document.documentElement.addEventListener('pointerleave',e=>{/* lifting a finger off a phone isn't leaving: he still comes to where it was */if(e.pointerType!=='touch')M.on=false});addEventListener('blur',()=>{M.tap=M.grab=false});
 const ray=new T3.Raycaster(),n2=new T3.Vector2(),onPlane=(u,v,z,o)=>{n2.set(u*2-1,1-v*2);ray.setFromCamera(n2,B.cam);const d=ray.ray;return o.copy(d.origin).addScaledVector(d.direction,(z-d.origin.z)/d.direction.z)};
 /* ---------- getting a fingertip to the cursor ---------- */
 const eye=V(-.4,.1,.4),P=V(-.4,.1,.3),hd=V(),t1=V(),t2=V(),t3=V(),t4=V(),qv=new T3.Quaternion(),UP=V(0,1,0);
@@ -61,7 +61,7 @@ function live(dt){const t=now(),quiet=t-M.last,active=M.on&&MOVE.follow&&quiet<(
   B.clear(S.goal[s]);
   O.open[s]=ease(O.open[s],w,dt,.12);S.grip[s]=ease(S.grip[s],M.grab?w*.72:0,dt,.08);
   /* the pointing shape lingers a moment, so double clicks don't flicker open between taps */
-  S.point[s]=ease(S.point[s],tapping?w:0,dt,tapping?.02:.22);S.press[s]=tapping?w:0;if(on&&(tapping||S.point[s]>.3))O.pace[s]=Math.max(O.pace[s],2.6)}
+  /* over something to press he points before he taps */S.point[s]=ease(S.point[s],tapping?w:M.aim&&!M.grab?w*.9:0,dt,tapping?.02:M.aim?.10:.22);S.press[s]=tapping?w:0;if(on&&(tapping||S.point[s]>.3))O.pace[s]=Math.max(O.pace[s],2.6)}
 }
 const cy=()=>MOVE.aspect<1.2?-.07:B.CX;let ox=0,oy=0;
 function step(dt){live(dt);O.sway=calm?.25:1;B.pose(dt);const p=calm?0:care;ox=ease(ox,p*(M.u-.5)*.05,dt,.5);oy=ease(oy,p*(.5-M.v)*.02,dt,.5);const t=S.t,y=ox+(calm?0:.010*Math.sin(t*.29)),q=oy,cx=cy();B.cam.position.set(cx+Math.sin(y)*B.D0*Math.cos(q),Math.sin(q)*B.D0,Math.cos(y)*Math.cos(q)*B.D0);B.cam.lookAt(cx,0,0);B.cam.updateMatrixWorld()}

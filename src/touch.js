@@ -128,5 +128,11 @@ function frame({raw,source,hide,ground,mask,grain=.028}){const u=compM.uniforms;
  renderer.setClearColor(0,0);if(!hide){renderer.setRenderTarget(R.bg);renderer.clear();renderer.render(room,cam);blurM.uniforms.T.value=R.bg.texture;blurM.uniforms.d.value.set(1/R.bg.width*R.bg.height/900,0);draw(blurM,R.b2);blurM.uniforms.T.value=R.b2.texture;blurM.uniforms.d.value.set(0,1/900);draw(blurM,R.bg)}
  renderer.setRenderTarget(R.ro);renderer.clear();renderer.render(scene,cam);u.B.value=R.bg.texture;u.R.value=R.ro.texture;u.t.value=S.t;
  if(source){u.pm.value=mask?2:hide?1:0;draw(compM,R.out);u.pm.value=0;downM.uniforms.lod.value=Math.max(0,Math.log2(R.out.height/downM.uniforms.n.value.y/6));down()}if(raw)draw(compM,null)}
-const API=window.BOT={G,frame,lens,LENS,reachable,clear,mixv:mix,ss,SHO,joints,down,THREE,renderer,scene,room,cam,N,S,sp,pose,render,size,R:()=>R,draw,downM,HOME,CX,D0,root,MAT,buildRoom,buildRobot,light,clamp,mix};
+/* where one hand and forearm are in the picture, on a c by r grid, so page elements can sit behind his hand */
+let hm=null;const HM=new THREE.MeshBasicMaterial({color:0xffffff}),tagged={};
+function handMask(s,c,r){if(!tagged[s]){tagged[s]=1;for(const n of['fore','hand'])N[s+n].traverse(o=>o.isMesh&&o.layers.enable(s==='r'?2:3))}
+ if(!hm||hm.width!==c*2||hm.height!==r*2){hm&&hm.dispose();hm=rt(c*2,r*2,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter})}
+ const au=renderer.shadowMap.autoUpdate,ls=cam.layers.mask;renderer.shadowMap.autoUpdate=false;cam.layers.set(s==='r'?2:3);scene.overrideMaterial=HM;renderer.setClearColor(0,0);renderer.setRenderTarget(hm);renderer.clear();renderer.render(scene,cam);scene.overrideMaterial=null;cam.layers.mask=ls;renderer.shadowMap.autoUpdate=au;
+ const px=new Uint8Array(c*r*16);return renderer.readRenderTargetPixelsAsync(hm,0,0,c*2,r*2,px).then(()=>px)}
+const API=window.BOT={handMask,G,frame,lens,LENS,reachable,clear,mixv:mix,ss,SHO,joints,down,THREE,renderer,scene,room,cam,N,S,sp,pose,render,size,R:()=>R,draw,downM,HOME,CX,D0,root,MAT,buildRoom,buildRobot,light,clamp,mix};
 API.ready=(async()=>{light();await Promise.all([buildRoom(),buildRobot()]);cam.position.set(CX,0,D0)})();

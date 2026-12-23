@@ -5,6 +5,7 @@ const TABS = [
   ['keyboard.html', 'Keyboard'],
   ['watch.html', 'Watches you'],
   ['touch.html', 'Touches the cursor'],
+  ['button.html', 'Sign up button'],
 ];
 {
   const here = location.pathname.split('/').pop() || 'index.html', nav = document.querySelector('#tabs');
@@ -15,6 +16,9 @@ const TABS = [
     if (href === here || href === here + '.html') a.setAttribute('aria-current', 'page');
     nav.append(a);
   }
+  /* on a phone the tabs scroll sideways, so start with the current one in view */
+  const on = nav.querySelector('[aria-current]');
+  if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 /* no 3D available: say so rather than sit on a blank screen */
 addEventListener('load', () => {

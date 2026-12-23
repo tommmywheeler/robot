@@ -8,6 +8,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `icons.html` | **Icons.** The robot in flat colour with an icon for every tone, on the pixels or instead of them. Six vibrant looks and six two-tone ones, with a short control panel |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
 | `watch.html` | **Watches you.** He looks, turns and reaches toward the cursor, then drifts off when it stops |
+| `button.html` | **Sign up button.** The same robot with SCALE's pixel button in the middle. It warms near his fingertip and dissolves to orange when pressed |
 | `touch.html` | **Touches the cursor.** A fingertip follows the cursor anywhere on screen; he steps and leans to get there. Left click taps, right click grabs |
 
 Press **F** to turn the filter off (not on Icons). On the control panel and Icons, **H** hides the panel and **R** shuffles.
