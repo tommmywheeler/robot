@@ -7,7 +7,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `index.html` | **Control panel.** The robot follows the cursor, with every part of the filter adjustable: pixels, colour, numbers, tracking, surface and scene. Looks can be shuffled, shared as a link, and saved as PNG or video |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
 | `watch.html` | **Watches you.** He looks, turns and reaches toward the cursor, then drifts off when it stops |
-| `touch.html` | **Touches the cursor.** A fingertip follows the cursor anywhere on screen; he steps and leans to get there |
+| `touch.html` | **Touches the cursor.** A fingertip follows the cursor anywhere on screen; he steps and leans to get there. Left click taps, right click grabs |
 
 Press **F** on any page to turn the filter off. On the control panel, **H** hides the panel and **R** shuffles.
 

@@ -47,12 +47,14 @@ const Q=new THREE.Quaternion(),Q2=new THREE.Quaternion(),MM=new THREE.Matrix4();
 class Sp{constructor(x,f=2.6,z=.8){this.x=x;this.v=0;this.f=f;this.z=z}to(t,dt){const w=this.f*6.2832;const n=Math.max(1,Math.ceil(dt*w/.5));dt/=n;for(let i=0;i<n;i++){this.v+=(w*w*(t-this.x)-2*this.z*w*this.v)*dt;this.x+=this.v*dt}return this.x}}
 /* the start pose is the frame at two seconds; hand targets are in robot space (x to its left, z forward) */
 const HOME={r:v3(-.264,.104,.288),l:v3(.226,-.312,-.024)};
-const S={goal:{r:HOME.r.clone(),l:HOME.l.clone()},vel:{r:v3(0,0,0),l:v3(0,0,0)},grip:{r:0,l:0},turn:0,active:'r',t:0,idle:0,look:null};
-const sp={};for(const s of'rl'){sp[s]=['x','y','z'].map(k=>new Sp(HOME[s][k],1.15,.86));sp[s+'g']=new Sp(0,2.6,.9);sp[s+'o']=new Sp(0,1.5,.9);sp[s+'tw']=new Sp(0,1.3,.95);sp[s+'lw']=new Sp(0,1.2,.95)}
+const S={goal:{r:HOME.r.clone(),l:HOME.l.clone()},vel:{r:v3(0,0,0),l:v3(0,0,0)},grip:{r:0,l:0},point:{r:0,l:0},press:{r:0,l:0},turn:0,active:'r',t:0,idle:0,look:null};
+const sp={};for(const s of'rl'){sp[s]=['x','y','z'].map(k=>new Sp(HOME[s][k],1.15,.86));sp[s+'g']=new Sp(0,2.6,.9);sp[s+'o']=new Sp(0,1.5,.9);sp[s+'p']=new Sp(0,3.4,.85);sp[s+'k']=new Sp(0,5.5,.72);sp[s+'tw']=new Sp(0,1.3,.95);sp[s+'lw']=new Sp(0,1.2,.95)}
 for(const k of['yaw','lean','roll','hy','hp','hr','turn'])sp[k]=new Sp(0,k[0]==='h'?1.5:1.25,.86);
 const REST={r:[[.06,.26,.38],[.30,.62,.60],[.92,1.02,.75],[1.20,1.20,.8]],l:[[.22,.34,.24],[.28,.40,.28],[.34,.44,.30],[.40,.46,.30]]},FIST=[[1.42,1.55,1.05],[1.46,1.58,1.05],[1.5,1.55,1.05],[1.52,1.5,1.05]];
 const TH={r:[.95,.62,.55],l:[.15,.18,.22]},THF=[.85,.72,.75];
 const tmp=v3(0,0,0),a_=v3(0,0,0),b_=v3(0,0,0),c_=v3(0,0,0);
+/* tapping: index out straight, the rest tucked under, thumb folded in */
+const POINT=[[-.04,.03,.04],[1.02,1.22,.80],[1.20,1.32,.85],[1.30,1.34,.85]],THP=[.72,.60,.62];
 const OPEN=[[-.02,.05,.06],[.16,.26,.20],[.32,.42,.30],[.44,.52,.34]],ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const SHO={r:v3(-.162,.123,0),l:v3(.162,.123,0)};
 /* the body as a soft oval column: anything inside slides out to its surface, so hands go round and never through */
@@ -79,8 +81,8 @@ function arm(s,side){
  const want=a_.set(-side*mix(.80,.86,lw),.1*lw,mix(-.60,-.30,lw)).lerp(b_.copy(to).setY(to.y*.4-.1),.72*op*lw+.35*op*(1-lw)).normalize().applyQuaternion(iq).applyQuaternion(Q.copy(sw).invert());
  const px=-side;let ang=Math.atan2(-want.z*px,want.x*px);const st=sp[s+'tw'];if(ang-st.x>Math.PI)ang-=6.2832;else if(ang-st.x<-Math.PI)ang+=6.2832;const tw=st.to(clamp(ang,-1.9,1.9),S.dt);
  ha.quaternion.copy(sw).multiply(Q.setFromAxisAngle(c_.set(0,1,0),tw));
- const g=clamp(sp[s+'g'].x,-.05,1.08),w=S.t,sp1=.055+.03*op;for(let i=0;i<4;i++)for(let k=0;k<3;k++){const n=(.055*Math.sin(w*(.62+.13*i)+i*1.1+(side>0?2:0))+.035*Math.sin(w*1.6-i*.75))*(1-g)*O.sway;const A=mix(mix(REST[s][i][k],OPEN[i][k],op),FIST[i][k],g)+n;N[`${s}f${i}${k}`].rotation.set(k?0:(i-1.4)*sp1*(1-g),0,-side*A)}
- const t=k=>mix(mix(TH[s][k],[.05,.12,.12][k],op),THF[k],g);N[s+'t0'].rotation.set(-.85+.5*g-.1*op,side*(-.25-.75*t(0)),-side*(.10+.62*t(0)),'YXZ');N[s+'t1'].rotation.set(0,0,-side*t(1));N[s+'t2'].rotation.set(0,0,-side*t(2))}
+ const g=clamp(sp[s+'g'].x,-.05,1.08),pt=clamp(sp[s+'p'].x,0,1.04),pk=clamp(sp[s+'k'].x,-.2,1.2),w=S.t,sp1=.055+.03*op;for(let i=0;i<4;i++)for(let k=0;k<3;k++){const n=(.055*Math.sin(w*(.62+.13*i)+i*1.1+(side>0?2:0))+.035*Math.sin(w*1.6-i*.75))*(1-g)*(1-.85*pt)*O.sway;const A=mix(mix(mix(REST[s][i][k],OPEN[i][k],op),POINT[i][k],pt),FIST[i][k],g)+n+(i?0:pk*[.10,.07,.04][k]*(1-g));N[`${s}f${i}${k}`].rotation.set(k?0:(i-1.4)*sp1*(1-g),0,-side*A)}
+ const t=k=>mix(mix(mix(TH[s][k],[.05,.12,.12][k],op),THP[k],pt),THF[k],g);N[s+'t0'].rotation.set(-.85+.5*g-.1*op,side*(-.25-.75*t(0)),-side*(.10+.62*t(0)),'YXZ');N[s+'t1'].rotation.set(0,0,-side*t(1));N[s+'t2'].rotation.set(0,0,-side*t(2))}
 /* Walking. Each foot stays planted until it is its turn; then the knee lifts, the leg swings and it lands. The body is carried between the feet, so it can only travel when he steps. */
 const G={r:0,l:0,leg:null,last:'l',t:0,from:0,dur:.3,wait:0,lift:0,x:0},LEG=.80;
 function walk(dt,want){const o=k=>k==='r'?'l':'r';G.wait=Math.max(0,G.wait-dt);
@@ -93,7 +95,7 @@ const sl0=()=>((G.leg||G.last)==='r'?-1:1)*G.lift;
 function legs(){const side={r:-1,l:1},th=root.rotation.y+N.waist.rotation.y+N.hips.rotation.y,k=G.leg||G.last;for(const s of'rl'){const d=G[s]-root.position.x,dx=d*Math.cos(th),dz=d*Math.sin(th),up=s===k?G.lift:0;
   N[s+'leg'].rotation.set(-Math.atan2(dz,LEG)-up*.62-N.hips.rotation.x*.8,side[s]*up*.05,Math.atan2(dx,LEG)-N.hips.rotation.z*.8,'YXZ')}}
 function pose(dt){S.dt=dt;S.t+=dt;const w=S.t,q=O.sway,br=Math.sin(w*1.25)*q;
- for(const s of'rl'){['x','y','z'].forEach((c,i)=>((c==='z'&&O.calm&&(S.goal[s].wz=(O.calm[s]-.2)*(s==='r'?1:-1)*sl0()*.05)),sp[s][i].f=O.pace?O.pace[s]:1.15,sp[s][i]).to(S.goal[s][c]+(c==='z'?S.goal[s].wz||0:0)+q*(O.calm?O.calm[s]:1)*[.007*Math.sin(w*.53+i+(s==='r'?0:1.3)),.009*Math.sin(w*.71+(s==='r'?0:2)),.007*Math.sin(w*.47)][i],dt));sp[s+'g'].to(S.grip[s],dt);sp[s+'o'].to(O.open[s],dt)}
+ for(const s of'rl'){['x','y','z'].forEach((c,i)=>((c==='z'&&O.calm&&(S.goal[s].wz=(O.calm[s]-.2)*(s==='r'?1:-1)*sl0()*.05)),sp[s][i].f=O.pace?O.pace[s]:1.15,sp[s][i]).to(S.goal[s][c]+(c==='z'?S.goal[s].wz||0:0)+q*(O.calm?O.calm[s]:1)*[.007*Math.sin(w*.53+i+(s==='r'?0:1.3)),.009*Math.sin(w*.71+(s==='r'?0:2)),.007*Math.sin(w*.47)][i],dt));sp[s+'g'].to(S.grip[s],dt);sp[s+'p'].to(S.point[s],dt);sp[s+'k'].to(S.press[s],dt);sp[s+'o'].to(O.open[s],dt)}
  // hips lead slowly, chest follows, head is quickest
  sp.mturn.to(O.turn,dt);sp.myaw.to(O.yaw||0,dt);sp.mlean.to(O.lean,dt);sp.mroll.to(O.roll,dt);sp.mshift.f=2.6;sp.mshift.to(walk(dt,O.shift+q*.006*Math.sin(w*.33)),dt);const sl=(G.leg||G.last)==='r'?-1:1;S.rock=sl*G.lift*.055;S.swing=sl*G.lift*.10;
  root.rotation.y=-33*DEG+sp.mturn.x;root.position.x=sp.mshift.x;root.position.y=sp.mdip.to(O.dip||0,dt)+.010*G.lift-.016*Math.min(1,Math.abs(G.r-G.l)/.25);N.waist.rotation.set(sp.mlean.x*.55+.005*br,sp.myaw.x*.25,sp.mroll.x*.5-sp.mshift.v*.03-(S.rock||0)*.5);N.torso.rotation.set(sp.mlean.x*.45+.004*br,sp.myaw.x*.75,sp.mroll.x*.5);N.hips.rotation.set(-sp.mlean.x*.75,-sp.myaw.x*.18+(S.swing||0),-sp.mroll.x*.45+(S.rock||0));
