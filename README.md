@@ -22,7 +22,7 @@ The pages load files, so they need a server (GitHub Pages is fine). Locally: `np
 - `keyboard/`, `watch/`, `touch/` one folder per experiment: `app.js` is the behaviour, `scene.js` is built from `src/`
 - `src/` the 3D scene source for each experiment, and `src/model/build.py`, which sculpts the robot
 
-After changing anything in `src/`: `npm install`, then `npm run build`.
+After any change: `npm install` once, then `npm run build`. It rebuilds the scenes and stamps the pages so browsers pick up the new files.
 
 ## Publishing
 

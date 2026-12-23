@@ -2,7 +2,7 @@
   "name": "robot",
   "private": true,
   "scripts": {
-    "build": "for n in keyboard watch touch; do esbuild src/$n.js --bundle --minify --outfile=$n/scene.js; done",
+    "build": "for n in keyboard watch touch; do esbuild src/$n.js --bundle --minify --outfile=$n/scene.js; done && node src/stamp.js",
     "start": "python3 -m http.server 8000"
   },
   "devDependencies": {

@@ -15,3 +15,11 @@ const TABS = [
     nav.append(a);
   }
 }
+/* no 3D available: say so rather than sit on a blank screen */
+addEventListener('load', () => {
+  if (window.BOT) return;
+  const stage = document.querySelector('#stage'), p = document.querySelector('#load') || stage.appendChild(document.createElement('p'));
+  stage.classList.add('in');
+  p.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:#f4f2ee;background:#305b6a;font:17px/1.4 Agrandir,Arial,sans-serif';
+  p.textContent = "This browser can't show 3D right now. Try an up-to-date Chrome, Edge or Safari with graphics acceleration turned on.";
+});
