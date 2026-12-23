@@ -4,11 +4,12 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 
 | Page | What it does |
 |---|---|
-| `index.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
+| `index.html` | **Control panel.** The robot follows the cursor, with every part of the filter adjustable: pixels, colour, numbers, tracking, surface and scene. Looks can be shuffled, shared as a link, and saved as PNG or video |
+| `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
 | `watch.html` | **Watches you.** He looks, turns and reaches toward the cursor, then drifts off when it stops |
 | `touch.html` | **Touches the cursor.** A fingertip follows the cursor anywhere on screen; he steps and leans to get there |
 
-Press **F** on any page to turn the filter off.
+Press **F** on any page to turn the filter off. On the control panel, **H** hides the panel and **R** shuffles.
 
 ## Running it
 
@@ -17,10 +18,15 @@ The pages load files, so they need a server (GitHub Pages is fine). Locally: `np
 ## Where things are
 
 - `shared/` the robot model, workshop, filter, font and tab bar, used by every page
+- `panel/` the control panel and its filter engine (`tiles.js`). It uses the scene and `motion.js` from `touch/`
 - `keyboard/`, `watch/`, `touch/` one folder per experiment: `app.js` is the behaviour, `scene.js` is built from `src/`
 - `src/` the 3D scene source for each experiment, and `src/model/build.py`, which sculpts the robot
 
 After changing anything in `src/`: `npm install`, then `npm run build`.
+
+## Publishing
+
+GitHub Pages serves `main`, so every push goes live by itself.
 
 ## Adding an experiment
 
