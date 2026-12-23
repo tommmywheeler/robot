@@ -1,0 +1,5 @@
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.looks button{border:0;border-radius:6px;padding:0;font-size:13px;text-align:left}
+.looks img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:5px;background:#d3d0ca}
+.looks button[aria-pressed=true]{background:none;color:inherit}.looks button[aria-pressed=true] img{box-shadow:0 0 0 2px #f4f2ee,0 0 0 4px #242729}
+#stage{background:#111}#main{margin-bottom:12px;border-bottom:1px solid #d3d0ca}#main .row{padding:8px 0}

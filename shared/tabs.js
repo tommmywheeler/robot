@@ -1,6 +1,7 @@
 /* Every experiment is one page. Add a line here and it shows up as a tab on all of them. */
 const TABS = [
   ['index.html', 'Control panel'],
+  ['icons.html', 'Icons'],
   ['keyboard.html', 'Keyboard'],
   ['watch.html', 'Watches you'],
   ['touch.html', 'Touches the cursor'],
