@@ -1,0 +1,4 @@
+@font-face{font-family:Agrandir;src:url(fonts/PPAgrandir-NarrowRegular.otf) format("opentype");font-display:swap}
+#tabs{flex:none;display:flex;gap:22px;height:46px;padding:0 20px;overflow-x:auto;background:#f4f2ee;color:#242729;font:15px/1 Agrandir,Arial,sans-serif;position:relative;z-index:1}
+#tabs a{display:flex;align-items:center;white-space:nowrap;color:#66665f;text-decoration:none;border-bottom:2px solid transparent;border-top:2px solid transparent}
+#tabs a:hover{color:#242729}#tabs a[aria-current]{color:#242729;border-bottom-color:#ee8a68}#tabs a:focus-visible{outline:2px solid #242729;outline-offset:-3px}
