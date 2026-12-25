@@ -7,7 +7,7 @@ T(394,'Subject as a hole in a pattern',{pic:'gears',across:34},g=>{g.each((x,y,l
 T(395,'Half tone, half solid',{pic:'nautilus',crop:[.4,.5,1.1],across:32},g=>{const h=g.r/2;g.each((x,y,l)=>{const v=q(l,4);if(y<h)g.T(x,y,Z.enterpriseL(v));else{g.T(x,y,Z.enterpriseL(0));v&&g.G(x,y,'disc',Z.enterpriseL(v),.3+.65*v)}})});
 T(396,'Oversized highlight',{pic:'hand',crop:[.32,.42,1.2],across:30},g=>{g.each((x,y,l)=>g.T(x,y,Z.data(q(l,4)*.85)));const p=g.P[0];g.each((x,y)=>{const d=Math.hypot(x-p.x,y-p.y);if(d<5.2)g.T(x,y,d>3.9?'#ff7440':Z.heat(.4+.6*q(g.at(p.x+(x-p.x)/2.4,p.y+(y-p.y)/2.4),4)))})});
 T(397,'Stripe weight does the drawing',{pic:'dome',across:30},g=>{const p=g.px;g.bg('#8d1138');g.each((x,y,l)=>{const w=Math.round(p*(.1+.9*l));g.x.fillStyle='#ffb7aa';g.x.fillRect(g.ox+x*p+((p-w)>>1),g.oy+y*p,w,p)})});
-T(398,'Three flat shapes',{pic:'dish',crop:[.42,.5,1],across:30,edge:0},g=>{const B=g.blur(g.L,1);g.each((x,y,l,i)=>g.T(x,y,B[i]>.52?'#fffbea':B[i]>.17?'#ff7440':'#0b35c9'))});
+T(398,'Three flat shapes',{pic:'nautilus',across:34,edge:0},g=>{const B=g.blur(g.L,1);g.each((x,y,l,i)=>g.T(x,y,B[i]>.5?'#fffbea':B[i]>.17?'#ff7440':'#0b35c9'))});
 T(399,'Zoomed until it’s abstract',{pic:'octopus',crop:[.62,.62,4],across:20},g=>{g.each((x,y,l)=>g.T(x,y,Z.brandL(q(l,4))))});
 T(400,'Tile border in the field colour',{pic:'dna',across:32},g=>{const C='#0a5c3b',D='#cbf07f';g.each((x,y,l)=>{const e=Math.min(x,y,g.c-1-x,g.r-1-y);g.T(x,y,e<2?((x+y)&1?D:C):Z.enterpriseL(q(l,4)))})});
 T(401,'Off-centre circle crop',{pic:'moon',across:34},g=>{const cx=g.c*.66,cy=g.r*.6,R=g.r*.52;g.each((x,y,l)=>{const d=Math.hypot(x-cx,y-cy);g.T(x,y,d<R?Z.publicL(q(l,4)):'#ffc94a')})});
