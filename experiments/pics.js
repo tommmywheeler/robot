@@ -3,7 +3,7 @@
 Object.assign(PICS,{
  nautilus:{f:'s-nautilus',alt:'A nautilus shell cut in half',p:[[.40,.51,1.4],[.17,.52,1.2],[.62,.63,1.4]]},
  eye:{f:'s-eye',alt:'A human eye, close up',p:[[.44,.513,3.2],[.342,.36,1.2]]},
- octopus:{f:'s-octopus',alt:'A curling octopus arm',p:[[.45,.32,1.3],[.62,.41,1.3],[.625,.62,1.3],[.33,.55,1.2],[.59,.88,1.4]]},
+ octopus:{f:'s-octopus',alt:'A curling octopus arm',p:[[.45,.32,1.3],[.665,.41,1.3],[.665,.62,1.3],[.33,.55,1.2],[.59,.88,1.4]]},
  carabiner:{f:'s-carabiner',alt:'A climbing carabiner on a rope',p:[[.32,.38,1.5],[.42,.73,1.5],[.55,.1,1.3]]},
  wafer:{f:'s-wafer',alt:'A silicon wafer catching the light',p:[[.42,.42,1.3],[.6,.66,1.3],[.25,.25,1.3]]},
  bonsai:{f:'s-bonsai',alt:'A bonsai tree',p:[[.46,.72,1.5],[.40,.42,1.2],[.62,.52,1.2],[.31,.15,1.3]]},

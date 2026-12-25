@@ -1,0 +1,22 @@
+'use strict';
+{
+const T=(id,name,o,draw)=>X(id,'thumbs',name,{across:26,edge:.4,...o},draw);
+T(392,'Two inks, one dot size',{pic:'octopus',crop:[.47,.45,1.05],across:30},g=>{g.bg('#fff1de');g.each((x,y,l)=>{g.G(x,y,'disc',l>.5?'#ff7440':l>.15?'#0b4a57':'#f0dcc0',l>.15?.9:.4)})});
+T(393,'Big dot, small dot, by turns',{pic:'eye',crop:[.44,.5,1.05],across:28},g=>{g.bg('#17181c');g.each((x,y,l)=>{const v=q(l,4),b=(x+y)&1;g.G(x,y,'disc',b?Z.sandL(v):Z.publicL(v),b?.35+.6*v:.18+.3*v)})});
+T(394,'Subject as a hole in a pattern',{pic:'gears',across:34},g=>{g.each((x,y,l)=>{const s=l>.2;g.T(x,y,s?'#fff2df':((x>>1)+(y>>1))&1?'#4a1fe0':'#6a45ea')})});
+T(395,'Half tone, half solid',{pic:'nautilus',crop:[.4,.5,1.1],across:32},g=>{const h=g.r/2;g.each((x,y,l)=>{const v=q(l,4);if(y<h)g.T(x,y,Z.enterpriseL(v));else{g.T(x,y,Z.enterpriseL(0));v&&g.G(x,y,'disc',Z.enterpriseL(v),.3+.65*v)}})});
+T(396,'Oversized highlight',{pic:'hand',crop:[.32,.42,1.2],across:30},g=>{g.each((x,y,l)=>g.T(x,y,Z.data(q(l,4)*.85)));const p=g.P[0];g.each((x,y)=>{const d=Math.hypot(x-p.x,y-p.y);if(d<5.2)g.T(x,y,d>3.9?'#ff7440':Z.heat(.4+.6*q(g.at(p.x+(x-p.x)/2.4,p.y+(y-p.y)/2.4),4)))})});
+T(397,'Stripe weight does the drawing',{pic:'dome',across:30},g=>{const p=g.px;g.bg('#8d1138');g.each((x,y,l)=>{const w=Math.round(p*(.1+.9*l));g.x.fillStyle='#ffb7aa';g.x.fillRect(g.ox+x*p+((p-w)>>1),g.oy+y*p,w,p)})});
+T(398,'Three flat shapes',{pic:'jelly',crop:[.55,.4,1.1],across:30,edge:0},g=>{const B=g.blur(g.L,1);g.each((x,y,l,i)=>g.T(x,y,B[i]>.52?'#fffbea':B[i]>.17?'#ff7440':'#0b35c9'))});
+T(399,'Zoomed until it’s abstract',{pic:'octopus',crop:[.62,.62,4],across:20},g=>{g.each((x,y,l)=>g.T(x,y,Z.brandL(q(l,4))))});
+T(400,'Tile border in the field colour',{pic:'dna',across:32},g=>{const C='#0a5c3b',D='#cbf07f';g.each((x,y,l)=>{const e=Math.min(x,y,g.c-1-x,g.r-1-y);g.T(x,y,e<2?((x+y)&1?D:C):Z.enterpriseL(q(l,4)))})});
+T(401,'Off-centre circle crop',{pic:'moon',across:34},g=>{const cx=g.c*.66,cy=g.r*.6,R=g.r*.52;g.each((x,y,l)=>{const d=Math.hypot(x-cx,y-cy);g.T(x,y,d<R?Z.publicL(q(l,4)):'#ffc94a')})});
+T(402,'Data sheet: shape left, reading right',{pic:'carabiner',across:40},g=>{const w=Math.round(g.c*.58);g.each((x,y)=>{if(x<w){const l=g.at(x*1.25+g.c*.13,y);g.T(x,y,Z.dataL(q(l,4)))}else g.T(x,y,'#fffbea')});for(let k=0;k<7;k++){const y=3+k*Math.floor((g.r-4)/7),n=3+Math.round(hash(k,5)*(g.c-w-6));for(let u=0;u<n;u++)for(let v=0;v<2;v++)g.T(w+2+u,y+v,k===2?OR:'#3f92ff')}});
+T(403,'Mirror tiles',{pic:'gears',across:32},g=>{const S=8;g.each((x,y)=>{const X=Math.floor(x/S),Y=Math.floor(y/S),u=X&1?S-1-x%S:x%S,v=Y&1?S-1-y%S:y%S,l=g.at(g.c*.28+u*1.4,g.r*.38+v*1.4);g.T(x,y,Z.researchL(q(l,4)))})});
+T(404,'Rising sun behind everything',{pic:'bonsai',crop:[.5,.48,1],across:36},g=>{const cx=g.c/2,cy=g.r*.62;g.each((x,y,l)=>{const a=Math.floor((Math.atan2(y-cy,x-cx)/TAU+1)*20)&1,d=Math.hypot(x-cx,y-cy);g.T(x,y,l>.14?'#2b0f0c':d<7?'#fff7df':a?'#f2495b':'#ffb7aa')})});
+T(405,'Scan lines over flat colour',{pic:'hand',crop:[.35,.42,1.15],across:32},g=>{g.each((x,y,l)=>{const v=q(l,3);g.T(x,y,y%2?['#17181c','#ff6a2b','#fff7df'][Math.round(v*2)]:['#17181c','#c24a17','#ffc94a'][Math.round(v*2)])})});
+T(406,'One in ten tiles rebels',{pic:'wafer',across:30},g=>{g.each((x,y,l)=>{const r=hash(x,y,6)<.1&&l>.12;g.T(x,y,(r?Z.sandL:Z.researchL)(q(l,4)))})});
+T(407,'Corner fold shows the next paper',{pic:'nautilus',more:['jelly'],across:34},g=>{const n=11;g.each((x,y,l,i)=>{const d=(g.c-1-x)+(g.r-1-y)-n;g.T(x,y,d>0?Z.brandL(q(l,4)):d>-1?'#fff':d>-n*.0-0.5?'#fff':Z.publicL(q(g.L2[i]||.3,4)*.6+.4))});for(let k=0;k<n;k++)for(let j=0;j<n-k;j++){const x=g.c-n+k,y=g.r-n+j-0;if(k+j<n)g.T(x,y,'#ffe6bf')}});
+T(408,'Glyph per field, subject in the middle',{pic:'octopus',crop:[.46,.47,1],across:26},g=>{g.each((x,y,l)=>{const v=q(l,4);if(v>.2)g.T(x,y,v>.9?'#fff2df':v>.5?'#f7b2dc':'#9a7bff');else{g.T(x,y,'#4a1fe0');g.G(x,y,(x+y)%2?'plus':'none','#7a5cf0',.8)}})});
+T(409,'Wakes up on hover',{pic:'gears',across:30,anim:1,auto:1,mouse:1},(g,t,m)=>{const a=(g.s.a=(g.s.a||0)+g.dt*m.in*1.4),A=[g.c*.357,g.r*.617,g.c*.262],B=[g.c*.72,g.r*.292,g.c*.166];g.each((x,y)=>{const da=Math.hypot(x-A[0],y-A[1]),db=Math.hypot(x-B[0],y-B[1]);let l=0;const R=(c,s)=>{const X=x-c[0],Y=y-c[1];return g.at(c[0]+X*Math.cos(s)+Y*Math.sin(s),c[1]-X*Math.sin(s)+Y*Math.cos(s))};if(da<A[2]&&da<=db*1.6)l=R(A,a);else if(db<B[2]+1)l=R(B,-a*20/12);g.T(x,y,css(mx(Z.mono.rgb(.12+q(l,4)*.8),Z.sandL.rgb(q(l,4)),m.in)))})});
+}
