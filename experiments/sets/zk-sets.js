@@ -19,10 +19,10 @@ S(691,'Two-colour split down the middle',{},(g,x,y,l,k,u,v,t,at,w)=>g.T(x,y,FL[u
 S(692,'Border says which field',{bg:'#f4f2ee'},(g,x,y,l,k,u,v,t,at,w,h)=>{const e=Math.min(u,v,w-1-u,h-1-v)<2;g.T(x,y,e?FL[k](.4):Z.mono(q(l,4)))});
 S(693,'Corner tag says which field',{bg:'#f4f2ee'},(g,x,y,l,k,u,v)=>g.T(x,y,u<4&&v<4?['#4a1fe0','#ffb51f','#f2496b','#3f92ff','#ff7440','#37b86e'][k]:Z.sand(q(l,5))));
 S(694,'Same glyph set, one per field',{bg:'#101418'},(g,x,y,l,k)=>{g.T(x,y,'#1b2026');l>.1&&g.G(x,y,['disc','sq','plus','diamond','tri','ring'][k]||'disc',FL[k](.35+.65*q(l,4)),1)});
-S(695,'Morning to night, left to right',{bg:'#fff1de'},(g,x,y,l,k)=>g.T(x,y,[Z.sky,Z.sand,Z.heat,Z.berry,Z.mint,Z.night][k](q(l,6))));
+S(695,'A different mood for each',{bg:'#fff1de'},(g,x,y,l,k)=>g.T(x,y,[Z.sky,Z.sand,Z.heat,Z.berry,Z.mint,Z.night][k](q(l,6))));
 S(696,'A scan line runs through all six',{anim:1,bg:'#05070f'},(g,x,y,l,k,u,v,t)=>{const d=((t*22-x)%(g.c+14)+(g.c+14))%(g.c+14);g.T(x,y,d<1?'#fffef0':d<12?css(mx(Z.night.rgb(q(l,6)),Z.heat.rgb(q(l*.9+.1,6)),1-d/12)):Z.night(q(l,6)))});
 S(697,'One wakes up at a time',{anim:1,bg:'#f4f2ee'},(g,x,y,l,k,u,v,t,at,w,h)=>{const n=(t*.7)%6,f=clamp(1.2-Math.min(Math.abs(n-k-.5),6-Math.abs(n-k-.5))*1.6)*1.4;g.T(x,y,hash(x,y)<f?FL[k](q(l,4)):Z.mono(.12+.7*q(l,4)))});
 S(698,'Highlights in the same place on each',{bg:'#24363f',anim:1},(g,x,y,l,k,u,v,t,at,w,h)=>{const cx=Math.round(w*[.62,.4,.46,.55,.42,.5][k]),cy=Math.round(h*[.5,.6,.5,.25,.48,.35][k]),d=Math.max(Math.abs(u-cx),Math.abs(v-cy)),on=d<3+Math.round(Math.sin(t*2+k));g.T(x,y,on?Z.heat(.45+.5*q(l,3)):Z.brand(q(l*.85,5)))});
 S(699,'Pastel ground, deep subject',{bg:'#fffdf8'},(g,x,y,l,k)=>{const A=['#e7dcff','#ffeec2','#ffdbe3','#d6e8ff','#ffe0d0','#dcf3d6'][k],B=['#3a14b8','#8a5200','#8d1138','#0b2f9c','#a33410','#0a5a38'][k];g.T(x,y,css(mx(hex(A),hex(B),q(l,4))))});
-S(700,'Seven hundred: fade through every field',{anim:1,bg:'#fffdf8'},(g,x,y,l,k,u,v,t,at,w,h)=>{const n=t*.5+(u+v)/(w+h)*.35,i=Math.floor(n),f=n-i,j=f>.7+hash(x,y)*.3?i+1:i;g.T(x,y,FL[(k+j)%6](q(l,4)))});
+S(700,'Every field takes a turn in every colour',{anim:1,bg:'#fffdf8'},(g,x,y,l,k,u,v,t,at,w,h)=>{const n=t*.5+(u+v)/(w+h)*.35,i=Math.floor(n),f=n-i,j=f>.7+hash(x,y)*.3?i+1:i;g.T(x,y,FL[(k+j)%6](q(l,4)))});
 }

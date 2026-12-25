@@ -7,6 +7,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `index.html` | **Control panel.** The robot follows the cursor, with every part of the filter adjustable: pixels, colour, numbers, tracking, surface and scene. Looks can be shuffled, shared as a link, and saved as PNG or video |
 | `icons.html` | **Icons.** The robot in flat colour with an icon for every tone, on the pixels or instead of them. Six vibrant looks and six two-tone ones, with a short control panel |
 | `styles.html` | **Style tests.** The style on video, project imagery, research thumbnails, a colour system and photography, with one bar that changes them all. Colours and prompts are in `styles/data.js` and `styles/pix.js` |
+| `experiments.html` | **Experiments.** Hundreds of small visual tests on one even pixel grid, grouped by subject. Start here is a shortlist; hearts keep favourites in your browser. How to add one is in `experiments/README.md` |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
 | `watch.html` | **Watches you.** He looks, turns and reaches toward the cursor, then drifts off when it stops |
 | `button.html` | **Sign up button.** The same robot with SCALE's pixel button in the middle. It warms near his fingertip and dissolves to orange when pressed |
