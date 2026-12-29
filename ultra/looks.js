@@ -21,9 +21,9 @@ const CLIPS={robot:{name:'Robot, live',live:true},landing:{name:'Landing page fi
 const w=(src,look,rows,set,o={})=>({src,look,rows,set,...o});
 const WALL=[
  w('robot','Ultra',44,'dot'),w('landing','Ultra',54,'dot'),w('robot','Midnight',72,'thin'),w('brain','Violet',60,'dot'),
- w('wind','Ultra sky',48,'thin'),w('robot','Electric',28,'dot'),w('dish','Blue hour',60,'dots'),w('hands','Lilac',72,'dot',{big:3}),
- w('robot','Lilac',60,'dot',{big:4}),w('space','Midnight',54,'thin'),w('brain','Ultra sky',26,'dots'),w('bag','Ultra',60,'dot',{fine:.5}),
- w('robot','Deep',72,'dot',{fade:.55}),w('landing','Midnight',72,'dot',{big:3}),w('wind','Violet',72,'dot',{big:4}),w('robot','Haze',54,'thin'),
+ w('wind','Ultra sky',48,'thin'),w('robot','Electric',28,'dot'),w('dish','Blue hour',60,'dots'),w('hands','Lilac',72,'dot'),
+ w('robot','Lilac',60,'dot'),w('space','Midnight',54,'thin'),w('brain','Ultra sky',26,'dots'),w('bag','Ultra',60,'dot'),
+ w('robot','Deep',72,'dot',{fade:.55}),w('landing','Midnight',72,'dot'),w('wind','Violet',72,'dot'),w('robot','Haze',54,'thin'),
  w('dish','Aqua',30,'dot'),w('robot','Ice',36,'dots'),w('brain','Deep',84,'thin',{fade:.4}),w('hands','Periwinkle',40,'dot'),
- w('bag','Blue hour',34,'thin'),w('robot','Violet',54,'dot',{big:2,fine:.5}),w('space','Lilac',72,'dots',{big:3}),w('landing','Electric',30,'dot')];
+ w('bag','Blue hour',34,'thin'),w('robot','Violet',54,'dot'),w('space','Lilac',72,'dots'),w('landing','Electric',30,'dot')];
 const THUMBS=['nautilus','octopus','eye','jelly','gears','bonsai','dna','wafer','moon','carabiner','dome','hand','craft','station','pollen','xray'];
