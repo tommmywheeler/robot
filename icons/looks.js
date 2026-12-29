@@ -43,6 +43,18 @@ const BUTTON={Blueprint:['#1c46ea','#8fd8ff'],Signal:['#160403','#ffc9b5'],Acid:
  Carnival:['#0b0b0c','#ffd02e'],Sorbet:['#6d1fb0','#8ff0d0'],Arcade:['#ffffff','#ff5fa8'],Bauhaus:['#e0301e','#f7bf1d'],Kaleido:['#ff3f2f','#ffd02e'],Parade:['#1330ff','#ffe14a'],
  Lagoon:['#ff5a3c','#ffe27a'],Lemonade:['#2f55ff','#bfe0ff'],Grape:['#2a0a8a','#ff9fcd'],Matcha:['#ff5a24','#ffd99a'],Skyline:['#1238c4','#9cf0ff'],Cherry:['#4a0826','#ffd24a'],Spearmint:['#ff3f8f','#ffe1f0'],Peach:['#ff4a2b','#ffe3a8'],Cobalt:['#ffc814','#fff3b8'],
  Fiesta:['#3b1fa8','#ffd02e'],Gala:['#ff3f6e','#ffe27a'],Tropic:['#5a1a9a','#b5f04a'],Fruit:['#5a1040','#ffe45a'],Pop:['#e0245a','#ffe14a'],Garden:['#7a3fe0','#ffd8ec'],Confetti:['#ff4a2b','#ffe27a'],Quilt:['#3a0a6a','#ffb27a'],Reef:['#ffc21a','#fff3b8']};
+/* ten tones of a colour, worked out in OKLCH so they step evenly by eye. The first is the colour itself; most of the rest are as vivid as a screen allows */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,unlin=v=>255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055);
+const toLCH=c=>{const[r,g,b]=c.map(lin),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return[.2104542553*l+.793617785*m-.0040720468*s,Math.hypot(A,B),Math.atan2(B,A)*180/Math.PI]};
+const fromLCH=(L,C,H)=>{const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]};
+const vivid=(L,H,k=1)=>{let lo=0,hi=.4;for(let i=0;i<22;i++){const c=(lo+hi)/2;fromLCH(L,c,H).every(v=>v>=-.0005&&v<=1.0005)?lo=c:hi=c}return fromLCH(L,lo*k,H).map(v=>Math.round(unlin(clamp(v,0,1))))};
+/* picked by eye rather than worked out */
+const PICKED={'#74dbff':['#74dbff','#4fe3ff','#1ff0ff','#00d5ff','#00b4ff','#2e9dff','#1c7dff','#8dfbff','#a9ecff','#d6f6ff']};
+const tones=(c,other)=>{const p=PICKED['#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')];if(p)return p.map(hex);
+ let[L,C,H]=toLCH(c);if(C<.05){/* black and white have no tone of their own, so theirs come from the second colour */[,,H]=toLCH(other);L=.72}L=clamp(L,.5,.86);
+ /* yellow goes olive when it darkens, so its deeper tones lean to orange instead */
+ const y=H>65&&H<125,d=y?[[-.03,-12],[-.07,-22],[-.12,-32],[-.18,-42]]:[[-.05,8],[-.06,22],[-.12,4],[-.2,10]];
+ return[c,vivid(Math.min(.92,L+.035),y?H+7:H-8),vivid(Math.min(.93,L+.06),y?H+16:H-20),vivid(Math.min(.94,L+.1),y?H+28:H-34),vivid(.94,H,.85),...d.map(([a,h])=>vivid(L+a,H+h)),y?vivid(.88,H+45):vivid(Math.min(.9,L+.04),H+40)]};
 const SETS={thin:'Plus',dot:'Dots',dots:'Dots by light',x:'X',weight:'X by light',mixed:'Mixed'};
 /* turn a look and the panel's choices into what the engine draws */
 function recipe(s){const L=LOOKS[s.look],pick=(a,n)=>n>=a.length?a:Array.from({length:n},(_,k)=>a[Math.round(k*(a.length-1)/Math.max(1,n-1))]),bot=pick(s.room==='full'&&L.botRoom||L.bot,s.bands),room=s.room==='flat'&&!L.busy?L.room.slice(0,1):L.room;
