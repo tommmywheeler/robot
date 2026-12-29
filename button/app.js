@@ -9,9 +9,9 @@ const css=c=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`,lerp=(a,b,t)=>[0,1,2].map(i=>a
 const skin=()=>BG.skin||null;let K=null;
 let cur=[-99,-99],g=null,mask=null,busy=false,over=false,down=false,wait=0,pos=0,on=false,held=0,px=0,py=0;
 /* ---------- placing it: whole tiles, as near the centre as the grid allows ---------- */
-function place(){const F=BG.F;if(!F)return;const w=stage.clientWidth,h=stage.clientHeight,k=Math.min(devicePixelRatio||1,3),key=[w,h,F.c,F.r,k].join();if(g&&g.key===key)return;
- const tw=F.tw||w/F.c,th=F.th||h/F.r,c=Math.max(4,Math.round(172/tw)),r=Math.max(2,Math.round(56/th)),x0=Math.round((w/tw-c)/2),y0=Math.round((h/th-r)/2),C=c+PAD*2,R=r+PAD*2,n=C*R;
- g={key,F,tw,th,c,r,x0,y0,C,R,n,k,rnd:Float32Array.from({length:n},Math.random),bit:Uint8Array.from({length:n},()=>Math.random()*2),order:new Float32Array(n),heat:new Float32Array(n)};
+function place(){const F=BG.F;if(!F)return;const w=stage.clientWidth,h=stage.clientHeight,k=Math.min(devicePixelRatio||1,3),text=K?K.text:'Sign up',key=[w,h,F.c,F.r,k,text].join();if(g&&g.key===key)return;
+ const tw=F.tw||w/F.c,th=F.th||h/F.r,wide=(x.font='20px Agrandir,Arial,sans-serif',x.measureText(text).width),room=Math.max(120,w-48),fs=Math.min(20,20*(room-48)/wide),half=K?wide*fs/40+14:44,c=Math.max(4,Math.round((K?Math.min(room,Math.max(172,wide+96)):172)/tw)),r=Math.max(2,Math.round(56/th)),x0=Math.round((w/tw-c)/2),y0=Math.round((h/th-r)/2),C=c+PAD*2,R=r+PAD*2,n=C*R;
+ if(el.textContent!==text)el.textContent=text;g={key,text,fs,half,F,tw,th,c,r,x0,y0,C,R,n,k,rnd:Float32Array.from({length:n},Math.random),bit:Uint8Array.from({length:n},()=>Math.random()*2),order:new Float32Array(n),heat:new Float32Array(n)};
  Object.assign(el.style,{left:x0*tw+'px',top:y0*th+'px',width:c*tw+'px',height:r*th+'px'});
  Object.assign(cv.style,{left:(x0-PAD)*tw+'px',top:(y0-PAD)*th+'px',width:C*tw+'px',height:R*th+'px'});cv.width=Math.round(C*tw*k);cv.height=Math.round(R*th*k);aimAt(c/2,r/2)}
 /* the order the tiles turn in: spreading out from the press, roughened so it breaks up like the original */
@@ -31,7 +31,7 @@ function paint(dt,tip){const{C,R,c,r,tw,th,k,F}=g,REST=K?K.rest:WHITE,CR=K?K.go:
  const cover=[];
  for(let y=0,i=0;y<R;y++)for(let q=0;q<C;q++,i++){const inside=q>=PAD&&y>=PAD&&q<PAD+c&&y<PAD+r,o=g.order[i],t=(pos*1.12-o)/.12;
   if(hid(q,y)){if(inside)cover.push(q,y);g.heat[i]*=.9;continue}
-  const lab=Math.abs(q+.5-C/2)*tw<44&&Math.abs(y+.5-R/2)*th<12;let col;
+  const lab=Math.abs(q+.5-C/2)*tw<g.half&&Math.abs(y+.5-R/2)*th<12;let col;
   if(inside){const d=Math.min(Math.hypot(q-PAD+.5-tip[0],y-PAD+.5-tip[1]),K?Math.hypot(q-PAD+.5-cur[0],y-PAD+.5-cur[1]):99),near=over?Math.max(0,1-d/(K?Math.max(3.5,60/tw):5.5)):0;g.heat[i]+=(near-g.heat[i])*(1-Math.exp(-dt/(near>g.heat[i]?.06:.35)));
    /* warmth moves in whole steps per tile, like the original's dither */
    const warm=Math.min(1,Math.floor(g.heat[i]*3+g.rnd[i]*.95)/3);col=lerp(REST,CR,warm*(K&&lab?.3:1));if(t>0)col=t<1?lerp(CR,GO,Math.floor(t*3)/3):lerp(GO,g.rnd[i]>.5?CR:DP,g.rnd[i]>.5?(g.rnd[i]-.5)*.22:(.5-g.rnd[i])*.4)}
@@ -42,7 +42,7 @@ function paint(dt,tip){const{C,R,c,r,tw,th,k,F}=g,REST=K?K.rest:WHITE,CR=K?K.go:
   if(K){/* flat at rest: the marks only show on tiles that have changed */const turned=inside&&t<=0?Math.min(1,Math.floor(g.heat[i]*3+g.rnd[i]*.95)/3):1;if(!lab&&turned>0&&(pos<1||!inside||g.heat[i]>.2)&&K.mark!=='none'){x.save();x.translate((X(q)+X(q+1))/2,(Y(y)+Y(y+1))/2);x.scale(tw*k*K.size,th*k*K.size);x.fillStyle=x.strokeStyle=lum(col)<140?'rgba(255,255,255,.7)':css(lerp(K.rest,[20,16,40],lum(K.rest)>140?.85:.1));DRAW[K.mark](x);x.restore()}}
   else if(!lab||!inside){x.fillStyle=inside&&t<=0?'rgba(33,54,63,.13)':'rgba(255,250,240,.62)';x.fillText(g.bit[i],(X(q)+X(q+1))/2,(Y(y)+Y(y+1))/2+th*k*.04)}}
  x.save();x.beginPath();x.rect(0,0,W,H);for(let i=0;i<cover.length;i+=2)x.rect(X(cover[i]),Y(cover[i+1]),X(cover[i]+1)-X(cover[i]),Y(cover[i+1]+1)-Y(cover[i+1]));x.clip('evenodd');
- x.fillStyle=K&&lum(pos>.5?K.go:K.rest)<140?'#fff':INK;x.font=`${20*k}px Agrandir,Arial,sans-serif`;x.fillText('Sign up',W/2,H/2+1*k);x.restore()}
+ x.fillStyle=K&&lum(pos>.5?K.go:K.rest)<140?'#fff':INK;x.font=`${g.fs*k}px Agrandir,Arial,sans-serif`;x.fillText(g.text,W/2,H/2+1*k);x.restore()}
 /* ---------- loop ---------- */
 let last=0;function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||.016);last=n;const off=!BG.F;if(K||BG.skin){el.hidden=cv.hidden=off;if(off&&g){M.aim=false;g=null;pos=0;on=down=over=false;wait=0}}if(document.hidden||BG.paused||off)return;K=skin();tick(dt)}
 function tick(dt){place();const tip=fingertip();M.aim=over||down||wait>0;
