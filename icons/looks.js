@@ -38,7 +38,7 @@ Object.assign(LOOKS,{
  Quilt:{kind:'vib2',ground:'#ff9ccb',ink:'#7a0f4a',ink2:'#ffc4da',bot:['#3a0a6a','#fff6e6'],room:['#d91f4f','#ff9ccb','#ff6a3d','#ffd0e4','#ff4f93','#ffb27a'],set:'dot',gamma:.62,busy:true,go:'#ff6a3d'},
  Reef:{kind:'vib2',ground:'#7fe0dc',ink:'#0a2f7a',ink2:'#bfe6ff',bot:['#ff3f1f','#fff0d2'],room:['#0f6fb0','#7fe0dc','#2f55ff','#9cc4ff','#12a67c','#c8b4ff'],set:'thin',gamma:.62,busy:true,go:'#ff3f1f'}});
 for(const n in LOOKS){const L=LOOKS[n];if(L.kind.endsWith('2')){L.on=true;L.icon=.72;L.gamma??=.8}}
-const SETS={thin:'Thin plus',plus:'Plus',dot:'Dots',dots:'Dots by light',x:'X',weight:'X by light',mixed:'Mixed'};
+const SETS={thin:'Plus',dot:'Dots',dots:'Dots by light',x:'X',weight:'X by light',mixed:'Mixed'};
 /* turn a look and the panel's choices into what the engine draws */
 function recipe(s){const L=LOOKS[s.look],pick=(a,n)=>n>=a.length?a:Array.from({length:n},(_,k)=>a[Math.round(k*(a.length-1)/Math.max(1,n-1))]),bot=pick(s.room==='full'&&L.botRoom||L.bot,s.bands),room=s.room==='flat'&&!L.busy?L.room.slice(0,1):L.room;
  const one=(set,k,n,isRoom)=>{if(set==='mixed'&&!isRoom&&L.botIcon)return s.on?L.botIcon:'x';if(set==='mixed')return isRoom&&!L.busy?(s.on?L.roomIcon||'target':'xs'):(s.on?MIX[k%MIX.length]:BOLD[k%BOLD.length]);if(set==='weight')return isRoom?['w1','w2','w3'][k%3]:['w1','w2','w3','w4'][Math.round(k/Math.max(1,n-1)*3)];if(set==='dots')return isRoom?['d2','d1','d3'][k%3]:['d4','d3','d2','d1'][Math.round(k/Math.max(1,n-1)*3)];if(set==='x')return s.on?'xs':'x';return set};

@@ -5,7 +5,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | Page | What it does |
 |---|---|
 | `index.html` | **Control panel.** The robot follows the cursor, with every part of the filter adjustable: pixels, colour, numbers, tracking, surface and scene. Looks can be shuffled, shared as a link, and saved as PNG or video |
-| `icons.html` | **Icons.** The robot in flat colour with an icon for every tone, on the pixels or instead of them. Thirty looks (18 of them squares with a thin plus or a dot), a short control panel, and the Sign up button as a switch |
+| `icons.html` | **Icons.** The robot in flat colour with an icon for every tone, on the pixels or instead of them. Thirty looks (18 of them squares with a plus of adjustable thickness or a dot), a short control panel, and the Sign up button as a switch |
 | `styles.html` | **Style tests.** The style on video, project imagery, research thumbnails, a colour system and photography, with one bar that changes them all. Colours and prompts are in `styles/data.js` and `styles/pix.js` |
 | `experiments.html` | **Experiments.** Hundreds of small visual tests on one even pixel grid, grouped by subject. Start here is a shortlist; hearts keep favourites in your browser. How to add one is in `experiments/README.md` |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |

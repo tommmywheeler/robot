@@ -2,11 +2,12 @@
 /* Icon filter. The picture is cut into a few flat bands of light; each band has one colour and one icon.
    The robot and the room are banded separately, so he always stands out however loud the colours get. */
 const U_=1/1.5;/* an icon's tile inside its atlas cell, which has room to spare round the edge */
+const PLUS={w:.09};/* how thick the plus is, set by the slider */
 const DRAW={
  x(x,w=.40){x.save();x.beginPath();x.rect(-.5,-.5,1,1);x.clip();x.lineWidth=w;x.lineCap='butt';x.beginPath();x.moveTo(-.8,-.8);x.lineTo(.8,.8);x.moveTo(.8,-.8);x.lineTo(-.8,.8);x.stroke();x.restore()},
  xs(x,w=.17,r=.27){x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(-r,-r);x.lineTo(r,r);x.moveTo(r,-r);x.lineTo(-r,r);x.stroke()},
  plus(x,w=.24,r=.36){x.lineWidth=w;x.lineCap='butt';x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,-r);x.lineTo(0,r);x.stroke()},
- thin(x){DRAW.plus(x,.09,.34)},
+ thin(x){DRAW.plus(x,PLUS.w,.34)},
  dot(x,r=.27){x.beginPath();x.arc(0,0,r,0,7);x.fill()},
  ring(x){x.lineWidth=.15;x.beginPath();x.arc(0,0,.26,0,7);x.stroke()},
  target(x){x.lineWidth=.13;for(let k=0;k<4;k++){x.beginPath();x.arc(0,0,.27,k*Math.PI/2+.30,(k+1)*Math.PI/2-.30);x.stroke()}},
@@ -25,7 +26,7 @@ const DRAW={
  w0(x){DRAW.x(x,.07)},w1(x){DRAW.x(x,.15)},w2(x){DRAW.x(x,.25)},w3(x){DRAW.x(x,.37)},w4(x){DRAW.x(x,.52)}};
 const NAMES=Object.keys(DRAW),IX=Object.fromEntries(NAMES.map((n,i)=>[n,i]));
 class Icons extends Tiles{
- icons(px){const k='icons|'+px;if(this.at.has(k))return this.at.get(k);if(this.at.size>8){const[f,t]=this.at.entries().next().value;this.gl.deleteTexture(t);this.at.delete(f)}
+ icons(px){const k='icons|'+px+'|'+PLUS.w;if(this.at.has(k))return this.at.get(k);if(this.at.size>8){const[f,t]=this.at.entries().next().value;this.gl.deleteTexture(t);this.at.delete(f)}
   const c=surf(px*NAMES.length,px),x=c.getContext('2d'),u=px*U_;x.fillStyle='#000';x.fillRect(0,0,c.width,px);x.fillStyle=x.strokeStyle='#fff';NAMES.forEach((n,i)=>{x.save();x.beginPath();x.rect(i*px,0,px,px);x.clip();x.translate((i+.5)*px,px/2);x.scale(u,u);DRAW[n](x);x.restore()});this.gl.activeTexture(this.gl.TEXTURE0);const t=this.tex(c,this.gl.CLAMP_TO_EDGE,true);this.at.set(k,t);return t}
  /* px: composite picture, one pixel per tile, bottom row first; alpha says how much of the tile is robot */
  paint(px,c,r,o,dt=1){const n=c*r,gl=this.gl;if(this.n!==n||this.c!==c){this.n=n;this.c=c;this.v=new Float32Array(n);this.who=new Uint8Array(n);this.band=new Int16Array(n).fill(-999);this.f=new ArrayBuffer((n+1)*28);this.F=new Float32Array(this.f);this.B=new Uint8Array(this.f);this.lv=null}
