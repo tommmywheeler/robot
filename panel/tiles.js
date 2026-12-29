@@ -29,7 +29,7 @@ void main(){vec3 k=c.rgb;float a=c.a*solid;vec2 p=(f-.5)*s;
   /* the real joints, sized to the picture so they keep their weight at any pixel size */
   const tint=(x,y,C,a,mark)=>{x|=0;y|=0;if(x<0||y<0||x>=c||y>=r)return;const j=(y*c+x)*3;for(let k=0;k<3;k++)rgb[j+k]+=(C[k]-rgb[j+k])*a;if(mark){ac[y*c+x]=1;em[y*c+x]=0}},T=p=>[p[0]*c,p[1]*r],u=r/99;
   const dot=(p,R,C)=>{const[X,Y]=T(p);R=Math.max(.72,R*u*o.markSize);for(let y=Math.floor(Y-R);y<=Y+R;y++)for(let x=Math.floor(X-R);x<=X+R;x++){const d=Math.hypot(x+.5-X,y+.5-Y);if(d<R)tint(x,y,C,.95*(R<1?1:sm(R,R*.35,d)),d<R*.8)}};
-  if(o.bones>0){const C=o.accentRgb;for(const[a,b]of BONES){const A=T(J[a]),Z=T(J[b]),m=Math.ceil(Math.max(Math.abs(Z[0]-A[0]),Math.abs(Z[1]-A[1]))*1.4)+1;let w=-1;for(let k=0;k<=m;k++){const x=mix(A[0],Z[0],k/m)|0,y=mix(A[1],Z[1],k/m)|0,i=y*c+x;if(i!==w)tint(x,y,C,o.bones,o.bones>.4);w=i}}}
+  if(o.bones>0){const C=o.boneRgb||o.accentRgb;for(const[a,b]of BONES){const A=T(J[a]),Z=T(J[b]),m=Math.ceil(Math.max(Math.abs(Z[0]-A[0]),Math.abs(Z[1]-A[1]))*1.4)+1;let w=-1;for(let k=0;k<=m;k++){const x=mix(A[0],Z[0],k/m)|0,y=mix(A[1],Z[1],k/m)|0,i=y*c+x;if(i!==w)tint(x,y,C,o.bones,o.bones>.4);w=i}}}
   if(o.joints)for(const k in J)if(k!=='tips')dot(J[k],2.4,o.accentRgb);if(o.tips)for(const p of J.tips)dot(p,1.3,o.tipRgb);
   const chars=o.charList,N=chars.length,al=.72*o.numStrength;let m=0;
   const put=(x,y,s,v,R,G,b,e,mark)=>{const q=m*7,h=m*28+12;F[q]=x;F[q+1]=y;F[q+2]=s;B[h]=R<0?0:R>255?255:R;B[h+1]=G<0?0:G>255?255:G;B[h+2]=b<0?0:b>255?255:b;B[h+3]=e?0:255;F[q+4]=Math.min(N-1,v*N|0);F[q+5]=o.numSize*mix(1,.42+.95*Math.pow(v,.75),o.numByLight);F[q+6]=e?0:Math.min(1,o.tiles?(mark?Math.min(1,al*1.25):al*(.56+.88*Math.abs(v-.5))):Math.min(1,o.numStrength*1.1));m++};

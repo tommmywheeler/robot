@@ -9,3 +9,4 @@
 .row select{border-radius:8px;width:100%;grid-column:1/3;padding:8px 10px}
 .row input[type=color]{justify-self:end}
 @media(max-width:760px){#grid{grid-template-columns:1fr 1fr;padding:12px;gap:14px 8px}}
+.row.part{grid-template-columns:1fr auto auto;gap:10px}

@@ -3,6 +3,7 @@ const TABS = [
   ['index.html', 'Control panel'],
   ['icons.html', 'Icons'],
   ['ultra.html', 'Ultra'],
+  ['brand.html', 'Brand visuals'],
   ['styles.html', 'Style tests'],
   ['experiments.html', 'Experiments'],
   ['keyboard.html', 'Keyboard'],

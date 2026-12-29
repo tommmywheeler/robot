@@ -1,0 +1,11 @@
+@font-face{font-family:NeueBit;src:url(../shared/fonts/PPNeueBit-Bold.otf) format("opentype");font-weight:700;font-display:block}
+#wall{overflow-y:auto;padding:20px;display:grid;grid-template-columns:repeat(14,1fr);gap:22px 14px;align-content:start;background:#f4f2ee}
+#wall figure{margin:0;grid-column:span 7;cursor:pointer}#wall figure.wide{grid-column:span 14}#wall figure.half{grid-column:span 8}#wall figure.half+figure{grid-column:span 6}
+#wall canvas{display:block;width:100%;height:auto;background:#c8b4ff;touch-action:pan-y}
+#wall figure.on canvas{box-shadow:0 0 0 3px #f4f2ee,0 0 0 5px #242729}
+#wall button.name{display:block;width:100%;border:0;border-radius:0;padding:9px 0 0;text-align:left;font-size:14px;color:#66665f}#wall button.name b{font-weight:400;color:#242729;margin-right:.5em}
+body.solo{grid-template:0 minmax(0,1fr)/minmax(0,1fr) 0}body.solo #tabs,body.solo #panel{display:none}body.solo #wall{grid-area:2/1/3/3;display:grid;place-items:center;place-content:center;padding:0;overflow:hidden;grid-template-columns:1fr}body.solo figure:not(.on){display:none}body.solo #wall figure.on{grid-column:1!important;cursor:default}body.solo #wall figure.on canvas{box-shadow:none;width:var(--w)}body.solo .name{display:none!important}
+#panel h2.title{border:0;padding-top:0;font-size:22px}
+textarea{font:inherit;font-size:15px;width:100%;grid-column:1/3;border:1px solid #bab9b4;border-radius:8px;background:none;padding:9px 12px;resize:vertical;min-height:76px;color:inherit;line-height:1.35}textarea:focus-visible{outline:2px solid #242729;outline-offset:2px}
+#wall+#panel #main{border-bottom:0}
+@media(max-width:760px){#wall{padding:12px}#wall figure,#wall figure.half,#wall figure.half+figure{grid-column:span 14}}
