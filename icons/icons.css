@@ -3,3 +3,5 @@
 .looks img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:5px;background:#d3d0ca}
 .looks button[aria-pressed=true]{background:none;color:inherit}.looks button[aria-pressed=true] img{box-shadow:0 0 0 2px #f4f2ee,0 0 0 4px #242729}
 #stage{background:#111}#main{margin-bottom:12px;border-bottom:1px solid #d3d0ca}#main .row{padding:8px 0}
+#stage #paint{z-index:1;pointer-events:none;inset:auto}
+#signup{position:absolute;z-index:2;padding:0;border:0;border-radius:0;background:none;color:transparent;font-size:17px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#signup:focus-visible{outline:2px solid #242729;outline-offset:4px}
