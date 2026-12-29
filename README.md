@@ -6,6 +6,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 |---|---|
 | `index.html` | **Control panel.** The robot follows the cursor, with every part of the filter adjustable: pixels, colour, numbers, tracking, surface and scene. Looks can be shuffled, shared as a link, and saved as PNG or video |
 | `icons.html` | **Icons.** The robot in flat colour with an icon for every tone, on the pixels or instead of them. Thirty looks (18 of them squares with a plus of adjustable thickness or a dot), a short control panel, and the Sign up button as a switch |
+| `ultra.html` | **Ultra.** Twelve purple and light blue palettes across the live robot, seven films and sixteen stills, with a tracked skeleton in a highlight colour you can change. One big picture, a wall of 24 mixes, or thumbnails at three pixel sizes |
 | `styles.html` | **Style tests.** The style on video, project imagery, research thumbnails, a colour system and photography, with one bar that changes them all. Colours and prompts are in `styles/data.js` and `styles/pix.js` |
 | `experiments.html` | **Experiments.** Hundreds of small visual tests on one even pixel grid, grouped by subject. Start here is a shortlist; hearts keep favourites in your browser. How to add one is in `experiments/README.md` |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |
@@ -23,6 +24,7 @@ The pages load files, so they need a server (GitHub Pages is fine). Locally: `np
 
 - `shared/` the robot model, workshop, filter, font and tab bar, used by every page
 - `panel/` the control panel and its filter engine (`tiles.js`). It uses the scene and `motion.js` from `touch/`
+- `ultra/` `looks.js` the palettes, films and wall, `engine.js` the layers, `tracks.js` points followed through each film, `stills.js` the structure of each still, `media/` the films. `landing.mp4` is SCALE's landing page film with its printed-on markers removed
 - `icons/` the icon filter: `engine.js` draws the icons, `looks.js` holds the colours (add a look there), `thumbs/` the panel pictures. It also uses the scene and `motion.js` from `touch/`
 - `keyboard/`, `watch/`, `touch/` one folder per experiment: `app.js` is the behaviour, `scene.js` is built from `src/`
 - `src/` the 3D scene source for each experiment, and `src/model/build.py`, which sculpts the robot

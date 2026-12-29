@@ -1,0 +1,11 @@
+#stage{background:#c8b4ff}#main{border-top:0;padding-top:0}
+#panel h2{margin:0;padding:14px 0 6px;border-top:1px solid #d3d0ca}#main>h2:first-child,#main>.row:first-child{border-top:0;padding-top:0}
+.pick{padding:2px 0 14px}.pick canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;margin-bottom:5px}
+.looks button[aria-pressed=true] canvas{box-shadow:0 0 0 2px #f4f2ee,0 0 0 4px #242729}
+#grid{position:absolute;inset:0;overflow-y:auto;background:#f4f2ee;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px 14px;align-content:start;touch-action:pan-y}
+#grid.thumbs{grid-template-columns:repeat(3,1fr)}
+#grid button{align-self:start;border:0;border-radius:0;padding:0;text-align:left;font-size:13px;color:#66665f;background:none}#grid canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:7px}#grid b{font-weight:400;color:#242729}
+#grid button:focus-visible{outline:2px solid #242729;outline-offset:4px}
+.row select{border-radius:8px;width:100%;grid-column:1/3;padding:8px 10px}
+.row input[type=color]{justify-self:end}
+@media(max-width:760px){#grid{grid-template-columns:1fr 1fr;padding:12px;gap:14px 8px}}

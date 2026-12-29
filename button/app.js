@@ -23,6 +23,8 @@ el.addEventListener('pointerdown',e=>{if(e.button||e.ctrlKey||!g)return;const b=
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{down=false});
 /* from the keyboard he comes and presses the middle */
 el.addEventListener('click',e=>{if(e.detail||!g)return;MOVE.set(.5,.5);if(pos<.05)aimAt(g.c/2,g.r/2);start();down=false});
+/* the keyboard outline is only for people moving around with Tab */
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('tabbing')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('tabbing'),true);
 const fingertip=()=>{const t=B.joints().tips[MOVE.act==='r'?0:5];return[t[0]*g.F.c-g.x0,t[1]*g.F.r-g.y0]};
 /* ---------- drawing ---------- */
 function paint(dt,tip){const{C,R,c,r,tw,th,k,F}=g,REST=K?K.rest:WHITE,CR=K?K.go:CREAM,GO=K?K.go:ORANGE,DP=K?K.go:hex('#d9704e'),lum=c=>.2126*c[0]+.7152*c[1]+.0722*c[2],W=cv.width,H=cv.height;x.clearRect(0,0,W,H);const X=i=>Math.round(i*tw*k),Y=i=>Math.round(i*th*k);
