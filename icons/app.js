@@ -33,8 +33,7 @@ MOVE.ignore=e=>!stage.contains(e.target)||e.target.closest('#open');
 /* ---------- loop ---------- */
 let last=0;function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||.016);last=n;if(document.hidden||ICONS.paused)return;if(s.flow&&vib())phase+=dt*.7;MOVE.step(dt);render(dt)}
 /* what the Sign up button needs from this page: the grid, the look's colours and its mark. No grid means no button */
-window.BG={get paused(){return document.hidden||ICONS.paused},get F(){return s.btn&&c?{c,r,tw:cell*stage.clientWidth/T.cv.width,th:cell*stage.clientHeight/T.cv.height}:null},get skin(){const L=look(),go=hex(L.go||L.bot[L.kind==='vib'&&!L.busy?1:0]);return{key:s.look+s.set+s.on,go,soft:lerp3(go,[255,255,255],.72),deep:lerp3(go,[0,0,0],.12),ink:'#17181c',edge:hex(L.ink),mark:s.on?s.set==='weight'?'w1':s.set==='x'||s.set==='mixed'?'xs':s.set==='dots'?'d2':s.set:'none',size:Math.min(1,look().icon*s.size*1.25)}}};
-const lerp3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+window.BG={get paused(){return document.hidden||ICONS.paused},get F(){return s.btn&&c?{c,r,tw:cell*stage.clientWidth/T.cv.width,th:cell*stage.clientHeight/T.cv.height}:null},get skin(){const[a,b]=BUTTON[s.look].map(hex);return{rest:a,go:b,mark:s.on?s.set==='weight'?'w1':s.set==='x'||s.set==='mixed'?'xs':s.set==='dots'?'d2':s.set:'none',size:Math.min(1,look().icon*s.size*1.25)}}};
 window.ICONS={get s(){return s},use,set,T,get size(){return[c,r,cell]}};
 apply();
 B.ready.then(()=>{B.cam.position.set(MOVE.cy(),0,B.D0);B.cam.updateMatrixWorld();apply();for(let i=0;i<260;i++)MOVE.step(1/60);new ResizeObserver(layout).observe(stage);$('#load').remove();requestAnimationFrame(frame)}).catch(e=>{console.error(e);$('#load').textContent='The robot could not load. Reload to try again, in an up-to-date Chrome, Edge or Safari.'});
