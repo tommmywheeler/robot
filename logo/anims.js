@@ -11,7 +11,7 @@ const word=text=>{text=text.trim()||'SCALE';if(memo.has(text))return memo.get(te
  const letters=L.filter(q=>q.length).map(q=>{const at=new Map(q.map(c=>[c.x+','+c.y,c])),bx=[Math.min(...q.map(c=>c.x)),Math.min(...q.map(c=>c.y)),Math.max(...q.map(c=>c.x)),Math.max(...q.map(c=>c.y))],up=q.filter(c=>c.y<bx[1]+(bx[3]-bx[1])*.4),tip=/[A]/i.test(text[q[0].l])?q.reduce((a,b)=>b.y-b.x*.5>a.y-a.x*.5?b:a):/[SCGE]/i.test(text[q[0].l])?up.reduce((a,b)=>b.x+b.y*.3>a.x+a.y*.3?b:a):up.reduce((a,b)=>b.x+b.y<a.x+a.y?b:a),todo=[tip];tip.d=0;const seen=new Set([tip]);for(let i=0;i<todo.length;i++){const c=todo[i];for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const n=at.get(c.x+a+','+(c.y+b));if(n&&!seen.has(n)){seen.add(n);n.d=c.d+1;todo.push(n)}}}const far=todo[todo.length-1].d||1;q.forEach(c=>c.d=seen.has(c)?c.d/far:1);return{q,bx}});
  const out={cells,col,letters,w:W,h:H,on:new Set(cells.map(c=>c.x+','+c.y))};if(document.fonts.check('700 28px NeueBit'))memo.set(text,out);return out};
 /* one idea each, in the logo's own colour, using only its own pixels. u runs 0 to 1 on the way in and 1 to 0 on the way out */
-const SET=[
+const ALL=[
 {id:'pull',name:'Pull',note:'Lines run in from the edge and the letters are pulled out of them.',in:1,out:.7,
  draw(g,u){const a=O(u/.28),z=E((u-.2)/.62),b=E((u-.8)/.2),edge=g.C-g.ox,X=Math.min(g.w-1,Math.floor(z*g.w));for(const c of g.cells)if(c.x<X)g.put(c.x,c.y);let q=X;while(q>0&&!g.col[q])q--;const from=a<1?Math.round(mix(edge,X,a)):X,to=Math.round(mix(edge,g.w,b));for(const c of g.col[q]||[])to>from&&g.box(from,c.y,to-from,1)}},
 {id:'stretch',name:'Stretch',note:'The top edge of the word is dragged down, and the letters settle out of the stripes.',in:.9,out:.6,
@@ -36,6 +36,8 @@ const SET=[
  draw(g,u,out){const h=out?1-u:u;for(const c of g.cells)if(out?c.d>=E(h)*1.01:c.d<=E(h))g.put(c.x,c.y)}},
 {id:'dissolve',name:'Dissolve',note:'The pixels switch on in any order until the word is whole.',in:.7,out:.5,
  draw(g,u){for(const c of g.cells)if(c.r<u*1.02)g.put(c.x,c.y)}}];
+/* the chosen four. The others stay above: add an id here to bring one back. Numbers follow the full list */
+ALL.forEach((a,i)=>a.no='L'+String(i+1).padStart(2,'0'));const SET=['pixel','rise','typed','dissolve'].map(id=>ALL.find(a=>a.id===id));
 const css=c=>`rgb(${c.map(Math.round)})`;
 function play(x,id,t,o){const w=word(o.text),A=SET.find(a=>a.id===id);if(!w.cells.length)return;let K=o.K,C=o.C,R=o.R;/* long words shrink to fit; short ones keep one logo pixel to one tile */if(w.w>C*.92){const s=C*.92/w.w;K*=s;C=Math.ceil(C/s);R=Math.ceil(R/s)}
  const ox=Math.round((C-w.w)/2),oy=Math.round((R-w.h)/2),sq=(a,b,c,d,col)=>{x.fillStyle=col;const X=Math.round(a*K),Y=Math.round(b*K);x.fillRect(X,Y,Math.round((a+c)*K)-X,Math.round((b+d)*K)-Y)},fg=css(o.fg),g={...w,C,R,ox,oy,fg,bg:css(o.bg||[23,18,58]),put:(a,b,c)=>sq(Math.round(a)+ox,Math.round(b)+oy,1,1,c||fg),box:(a,b,c,d)=>sq(a+ox,b+oy,c,d,fg)};
