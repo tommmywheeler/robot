@@ -1,0 +1,39 @@
+'use strict';
+{
+const $=q=>document.querySelector(q),wall=$('#grid'),view=$('#view'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,N=40;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)n==='text'?e.textContent=a[n]:n in e?e[n]=a[n]:e.setAttribute(n,a[n]);e.append(...k);return e};
+let kept=new Set();try{kept=new Set(JSON.parse(localStorage.getItem('robot-marks-kept'))||[])}catch{}
+const keep=n=>{kept.has(n)?kept.delete(n):kept.add(n);try{localStorage.setItem('robot-marks-kept',JSON.stringify([...kept]))}catch{}sync()};
+/* ---------- what each tile knows, worked out once and shared by all of them ---------- */
+const n=N*N,S={w:new Uint8Array(n),v:new Float32Array(n),u:new Float32Array(n),z:new Uint8Array(n).fill(9),f:new Float32Array(n),d:new Uint8Array(n),m:new Float32Array(n),nb:new Uint8Array(n),a:new Uint8Array(n),cut:null,on:false,rev:0};let aim=[.3,.5];
+function learn(px){const{w,v,u,z,f,d,m,nb,a}=S,h=new Uint32Array(256);let c=0;for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i++){const q=((N-1-y)*N+x)*4,k=px[q+3]>(w[i]?95:140)?1:0,l=.2126*px[q]+.7152*px[q+1]+.0722*px[q+2];if(k!==w[i]){w[i]=k;v[i]=l;z[i]=9}else v[i]+=(l-v[i])*.35;if(k){h[v[i]|0]++;c++}}
+ if(!c)return;/* the steps are cut so every colour gets a fair share of him */const cut=[];let s=0,g=0;const want=[.02,.2,.4,.58,.74,.89,.995];for(let k=0;k<256&&g<7;k++){s+=h[k];while(g<7&&s>=c*want[g]){cut.push(k);g++}}while(cut.length<7)cut.push(255);S.cut=S.cut?S.cut.map((q,i)=>q+(cut[i]-q)*.06):cut;const K=S.cut;
+ for(let i=0;i<n;i++){if(!w[i]){z[i]=9;u[i]=f[i]=0;continue}const l=v[i];let k=0;while(k<5&&l>=K[k+1])k++;if(z[i]<6&&Math.abs(k-z[i])===1){const e=K[Math.max(k,z[i])];if(Math.abs(l-e)<2.2)k=z[i]}z[i]=k;f[i]=clamp((l-K[k])/Math.max(1,K[k+1]-K[k]));u[i]=clamp((k+f[i])/6)*.999}
+ const at=(x,y,o)=>{if(x<0||y<0||x>=N||y>=N)return o;const j=y*N+x;return w[j]?u[j]:o};
+ for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i++){const A=Math.atan2((y+.5)-aim[1]*N,aim[0]*N-(x+.5));a[i]=(Math.round(A/Math.PI*4)+8)%8;if(!w[i]){nb[i]=0;continue}const o=u[i],gx=at(x+1,y,o)-at(x-1,y,o)+(at(x+1,y+1,o)-at(x-1,y-1,o)+at(x+1,y-1,o)-at(x-1,y+1,o))*.5,gy=at(x,y-1,o)-at(x,y+1,o)+(at(x-1,y-1,o)-at(x+1,y+1,o)+at(x+1,y-1,o)-at(x-1,y+1,o))*.5;m[i]=Math.hypot(gx,gy);const D=(Math.atan2(gy,gx)/Math.PI*4+8)%8;let e=Math.abs(D-d[i]);e=Math.min(e,8-e);if(e>.7)d[i]=Math.round(D)%8;
+  const sm=(X,Y)=>X>=0&&Y>=0&&X<N&&Y<N&&z[Y*N+X]===z[i];nb[i]=(sm(x,y-1)?1:0)|(sm(x+1,y)?2:0)|(sm(x,y+1)?4:0)|(sm(x-1,y)?8:0)}
+ S.on=true;S.rev++}
+/* ---------- drawing: every kind of tile is drawn once and stamped, and only tiles that changed are stamped again ---------- */
+const stamps=new Map();const stamp=(M,k,a,b,nx,g,K)=>{const id=[M.id,k,a,b,nx,g,K].join('|');let c=stamps.get(id);if(!c){c=surf(K,K);const x=c.getContext('2d');x.fillStyle=a;x.fillRect(0,0,K,K);M.draw(x,K,k,a,b,nx,g);stamps.set(id,c)}return[id,c]};
+const info={};function paint(T){if(!S.on||T.rev===S.rev)return;T.rev=S.rev;const P=PALS[pal||T.M.pal],K=T.K,x=T.x,M=T.M;for(let y=0,i=0;y<N;y++)for(let X=0;X<N;X++,i++){info.w=S.w[i];info.z=S.z[i];info.u=S.u[i];info.f=S.f[i];info.d=S.d[i];info.m=S.m[i];info.nb=S.nb[i];info.a=S.a[i];const C=info.w?P.b[info.z]:P.g,[id,c]=stamp(M,M.key(info),C[0],C[1],info.w&&M.next?P.b[Math.min(5,info.z+1)][0]:'',M.id==='bites'?P.g[0]:'',K);if(T.was[i]!==id){T.was[i]=id;x.drawImage(c,X*K,y*K)}}}
+/* ---------- page ---------- */
+let pal=null,at=-1,back=null;const tile=(M,K,cv)=>{cv.width=cv.height=N*K;return{M,K,cv,x:cv.getContext('2d'),was:new Array(n),rev:-1}};
+const seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target.tile):seen.delete(e.target.tile)),{rootMargin:'60px'});
+const TILES=MARKS.map((M,i)=>{const cv=el('canvas'),T=tile(M,27,cv),open=el('button',{type:'button',className:'pic','aria-label':'Open '+M.name},cv),kb=el('button',{type:'button',className:'keep'});cv.tile=T;T.kb=kb;open.onclick=()=>show(i);kb.onclick=()=>keep(M.no);wall.append(el('figure',{},open,el('figcaption',{},el('b',{text:M.no}),el('span',{text:M.name}),kb),el('p',{className:'why',text:M.why})));io.observe(cv);return T});
+const again=()=>{for(const T of[...TILES,big])T.rev=-1};let big=tile(MARKS[0],27,$('#big'));
+const chips=[[null,'As designed'],...Object.keys(PALS).map(k=>[k,k])].map(([k,n])=>{const b=el('button',{type:'button'});if(k){const P=PALS[k];b.append(el('i',{},...[P.g[0],...P.b.map(c=>c[0])].map(c=>{const s=el('s');s.style.background=c;return s})))}b.append(n);const c=b.cloneNode(true);for(const e of[b,c])e.onclick=()=>{pal=k;again();sync()};$('#filters').append(b);$('#vpal').append(c);return[k,b,c]});
+function sync(){for(const[k,b,c]of chips)for(const e of[b,c])e.setAttribute('aria-pressed',k===pal);for(const T of TILES){const on=kept.has(T.M.no);T.kb.textContent=on?'Kept':'Keep';T.kb.setAttribute('aria-pressed',on)}if(at>=0){const on=kept.has(MARKS[at].no);$('#vkeep').textContent=on?'Kept':'Keep';$('#vkeep').setAttribute('aria-pressed',on)}}
+function show(i){if(at<0)back=document.activeElement;at=(i+MARKS.length)%MARKS.length;const M=MARKS[at];big=tile(M,innerHeight*(devicePixelRatio||1)>1300?54:27,$('#big'));view.hidden=false;document.body.classList.add('open');$('#vname').textContent=M.no+' '+M.name;$('#vwhy').textContent=M.why;sync()}
+const shut=()=>{view.hidden=true;at=-1;document.body.classList.remove('open');back&&back.focus()};$('#prev').onclick=()=>show(at-1);$('#next').onclick=()=>show(at+1);$('#shut').onclick=shut;$('#vkeep').onclick=()=>keep(MARKS[at].no);
+addEventListener('keydown',e=>{if(at<0)return;if(e.key==='Escape')shut();else if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1)});
+$('#png').onclick=()=>{const T=tile(MARKS[at],54,surf(8,8));T.rev=-1;paint(T);T.cv.toBlob(b=>{const a=el('a',{href:URL.createObjectURL(b),download:'marks-'+MARKS[at].id+'-'+(pal||MARKS[at].pal).toLowerCase().replace(/ /g,'-')+'.png'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
+/* ---------- the live robot: he reaches for the cursor over any picture, or for a slow moving point when there isn't one ---------- */
+const B=window.BOT;let ready=false,busy=false,last=0,over=0,dn,t=0;MOVE.aspect=1;MOVE.ignore=()=>true;
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.pic,#big');if(!c)return;const r=c.getBoundingClientRect();aim=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];over=2.5;MOVE.set(...aim)},{passive:true});
+B.ready.then(()=>{B.size(720,720,N,N);B.LENS.zoom=.94;B.lens(1);B.cam.position.set(MOVE.cy(),0,B.D0);B.cam.updateMatrixWorld();for(let i=0;i<200;i++)MOVE.step(1/60);dn=new B.THREE.WebGLRenderTarget(N,N,{minFilter:B.THREE.NearestFilter,magFilter:B.THREE.NearestFilter,depthBuffer:false});ready=true;$('#load').hidden=true}).catch(e=>{console.error(e);$('#load').textContent='The robot couldn’t load. Try refreshing the page.'});
+function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||.016);last=n;if(document.hidden||!ready)return;t+=dt;over-=dt;if(over<=0&&!calm){aim=[.36+.2*Math.sin(t*.9),.46+.2*Math.sin(t*1.37+1)];MOVE.set(...aim)}
+ if(!busy&&(!calm||!S.on||S.rev<30)){MOVE.step(calm?.016:Math.min(.05,(n-(frame.s||n-16))/1000));frame.s=n;B.LENS.zoom=.94;B.lens(1);B.frame({source:true,mask:true,hide:true,ground:[90,90,90],grain:0});const U=B.downM.uniforms;U.T.value=B.R().out.texture;U.n.value.set(N,N);U.lod.value=Math.max(0,Math.log2(720/N/6));B.draw(B.downM,dn);busy=true;const buf=new Uint8Array(N*N*4);B.renderer.readRenderTargetPixelsAsync(dn,0,0,N,N,buf).then(()=>{busy=false;learn(buf)}).catch(()=>{busy=false});B.renderer.setRenderTarget(null)}
+ if(at>=0)paint(big);else for(const T of seen)paint(T)}
+window.MARKPAGE={TILES,S,show,shut,paint,set pal(k){pal=k;again();sync()}};
+Promise.all([document.fonts.load('20px Agrandir'),document.fonts.load('700 28px NeueBit')]).finally(()=>{sync();requestAnimationFrame(frame)});
+}

@@ -5,6 +5,7 @@ const TABS = [
   ['ultra.html', 'Ultra'],
   ['brand.html', 'Brand visuals'],
   ['colour.html', 'Colour'],
+  ['marks.html', 'Marks'],
   ['logo.html', 'Logo'],
   ['styles.html', 'Style tests'],
   ['experiments.html', 'Experiments'],
