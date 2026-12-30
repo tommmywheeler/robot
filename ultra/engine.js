@@ -55,7 +55,7 @@ class Film{
  /* tracked points in tile positions */
  rig(c,r,st){const b=st.box,m=([x,y])=>[(x*this.w-b[0])/b[2]*c,(y*this.h-b[1])/b[3]*r];if(this.pic){const q=PICRIGS[this.k.slice(4)];if(q)return{p:q.p.map(m),l:q.l,small:q.small};const p=this.pic.p.map(m);return{p,l:chain(p)}}
   if(this.k==='wind'){const f=this.frame()%192,p=[],l=[],s=[];for(const w of WIND.t){const i=p.length;p.push([w.x,w.y],[w.x+.002,w.y+w.l*1.42]);s.push(0,1);l.push([i,i+1]);for(let k=0;k<3;k++){const a=(w.a[Math.min(f,w.a.length-1)]+k*120)*Math.PI/180;p.push([w.x+Math.cos(a)*w.l*.97*9/16,w.y+Math.sin(a)*w.l*.97]);s.push(w.l<.15?1:0);l.push([i,i+2+k])}}return{p:p.map(m),l,small:s,tips:p.map((_,i)=>i).filter(i=>i%5>1)}}
-  const T=TRACKS[this.k];if(!T)return null;const s=this.scene(),S=T[s],f=clamp(this.frame()-(this.o.cuts?this.o.cuts[s]:0),0,S.p.length-1);return{p:S.p[f].map(m),l:S.l}}
+  const T=TRACKS[this.k];if(!T)return null;const s=this.scene(),S=T[s],f=clamp(this.frame()-(this.o.cuts?this.o.cuts[s]:0),0,S.p.length-1);return{p:S.p[f].map(m),l:S.l,small:S.small,tips:S.tips}}
 }
 /* join a few loose points up by the shortest path */
 const chain=p=>{const l=[],inn=[0];while(inn.length<p.length){let b=[1e9];for(const i of inn)for(let j=0;j<p.length;j++)if(!inn.includes(j)){const d=Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);if(d<b[0])b=[d,i,j]}l.push([b[1],b[2]]);inn.push(b[2])}return l};
