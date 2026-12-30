@@ -46,3 +46,6 @@ void main(){vec3 k=c.rgb;float a=c.a*solid;vec2 p=(f-.5)*s;
   ptr(m*28);gl.uniform1f(U.rad,0);gl.uniform1f(U.gap,0);gl.uniform1f(U.solid,1);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1);ptr(0);gl.uniform1f(U.rad,o.radius);gl.uniform1f(U.gap,o.gap);gl.uniform1f(U.solid,o.tiles?1:0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m)}
 }
 const BONES=[['head','neck'],['neck','lsh'],['neck','rsh'],['lsh','lelb'],['lelb','lwri'],['lwri','lhand'],['rsh','relb'],['relb','rwri'],['rwri','rhand'],['neck','pelvis'],['pelvis','lhip'],['pelvis','rhip'],['lhip','lknee'],['rhip','rknee']];
+
+/* text colour for a background: keep the wanted one while it reads, otherwise white or dark, whichever is clearer */
+const readable=(bg,want,dark='#17123a')=>{const l=c=>{const[r,g,b]=c.map(v=>(v/=255)<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b},k=c=>{const a=l(bg),b=l(hex(c));return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};return k(want)>=4.2?want:k('#ffffff')>=Math.min(3,k(dark))?'#ffffff':dark};
