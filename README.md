@@ -17,6 +17,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `six.html` | **Simple systems.** 60 looks with one flat ground, a few colours and one rule each, on the film or the robot |
 | `seven.html` | **Multicolour.** 58 full colour looks with one simple data element each. Building blocks shared with Simple systems are in `full/simple.js` |
 | `night.html` | **250.** Twenty five directions with ten experiments in each, numbered 001 to 250 |
+| `next.html` | **251 to 500.** Fifty new techniques with five experiments in each. Colour and picture helpers shared with 001 to 250 are in `full/night.js` |
 | `marks.html` | **Marks.** Fourteen ways to fill a pixel on the live robot, each showing something real about the picture. Eight palettes to try on all of them |
 | `logo.html` | **Logo.** Four simple one-colour pixel animations for the logo, each with a way in and a way out. T02 on Brand visuals can use any of them |
 | `shape.html` | **Triangle.** Twenty-four experiments with the doubling triangle icon: moving, as a pattern, and on the films |
