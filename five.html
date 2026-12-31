@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot, data as texture</title>
+<meta name="description" content="Fifty ways to make data part of the picture, with no words or numbers.">
+<link rel="stylesheet" href="shared/tabs.css?v=0ec33df0"><link rel="stylesheet" href="colour/colour.css?v=0ec33df0"></head><body>
+<nav id="tabs"></nav>
+<div id="filters" role="group" aria-label="Show"></div>
+<main id="wall"><p id="none" hidden>Nothing kept yet. Press Keep under any picture and it will show up here.</p></main>
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vname" hidden>
+<div id="stagebox"><canvas id="big" width="16" height="9"></canvas></div>
+<div id="bar"><div><h2 id="vname"></h2><p id="vwhy"></p></div>
+<div class="ctl"><span>Label colour</span><div class="sw" id="labels"></div></div>
+<div class="ctl"><label for="hue">Turn every colour</label><input type="range" id="hue" min="-180" max="180" step="2" value="0"></div>
+<div id="acts"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="vkeep">Keep</button><button type="button" id="png">Save PNG</button><button type="button" id="shut">Close</button></div>
+<div class="ctl"><span>Colours, press one to copy it</span><div class="sw" id="pal"></div><div id="copied" role="status"></div></div></div>
+</div>
+<script>window.V='?v=0ec33df0'</script>
+<script src="shared/tabs.js?v=0ec33df0"></script><script src="shared/palettes.js?v=0ec33df0"></script><script src="styles/data.js?v=0ec33df0"></script><script src="styles/wind.js?v=0ec33df0"></script><script src="experiments/pics.js?v=0ec33df0"></script><script src="panel/tiles.js?v=0ec33df0"></script><script src="icons/engine.js?v=0ec33df0"></script><script src="icons/looks.js?v=0ec33df0"></script><script src="ultra/looks.js?v=0ec33df0"></script><script src="ultra/tracks.js?v=0ec33df0"></script><script src="ultra/stills.js?v=0ec33df0"></script><script src="ultra/engine.js?v=0ec33df0"></script><script>window.KEPT='robot-five-kept';window.NOLABEL=1;window.CRISP=960</script><script src="brand/data.js?v=0ec33df0"></script><script src="full/palettes.js?v=0ec33df0"></script><script src="full/calm.js?v=0ec33df0"></script><script src="full/kit.js?v=0ec33df0"></script><script src="full/draw.js?v=0ec33df0"></script><script src="five/looks.js?v=0ec33df0"></script><script src="colour/engine.js?v=0ec33df0"></script><script src="full/engine.js?v=0ec33df0"></script><script src="colour/app.js?v=0ec33df0"></script></body></html>

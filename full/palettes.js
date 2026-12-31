@@ -21,4 +21,14 @@ const FPAL={
  Ruby:{g:['#8f0f3a','#7e0a31','#a31848'],s:['#3a0520','#ff3f5a','#ff8fb8','#ffb03a','#5fd0ff','#fff0e0'],fg:'#ffffff',hl:'#ffb03a',line:'#3a0520'},
  Reef:{g:['#054a52','#043e45','#085a63'],s:['#02262c','#ff5a3c','#ffb03a','#f3f06a','#3fe0c0','#ff9fd6','#ffffff'],fg:'#ffffff',hl:'#f3f06a',line:'#02262c'},
  Neon:{g:['#08080c','#0d0d14','#14141d'],s:['#2b2bff','#9a2bff','#ff2b9a','#ff4b2b','#ffb02b','#c8ff3a','#3affd0'],fg:'#ffffff',hl:'#ffffff',line:'#08080c'},
+ /* the family that came out of M05: deep ground, soft bright data */
+ Lagoon:{g:['#04242b','#031b21','#0a3640'],s:['#0f6f7a','#16b0a0','#5fe0b0','#d8f58a','#ff9f7a','#ffc7d9','#f4fff8'],fg:'#ffffff',line:'#04242b'},
+ Dusk:{g:['#1d1238','#150c2b','#2b1c4f'],s:['#5a3fb0','#9a6cf0','#ff8fc0','#ffb48a','#ffe28a','#9af0d0','#fbf3ff'],fg:'#ffffff',line:'#1d1238'},
+ Plum:{g:['#2b0a33','#1f0626','#401250'],s:['#8a2a9a','#e0409a','#ff8a9a','#ffd07a','#c8f5a0','#a8c8ff','#fff2fb'],fg:'#ffffff',line:'#2b0a33'},
+ Kelp:{g:['#0c2a1c','#081f14','#153b29'],s:['#1f7a4a','#4fc06a','#b8ee6a','#fff08a','#ffb0d8','#b8b0ff','#f8fff0'],fg:'#ffffff',line:'#0c2a1c'},
+ Harbour:{g:['#0d1b45','#091435','#16285e'],s:['#2f55d0','#4fa0ff','#7fe5f0','#c8ffb0','#ffe07a','#ff9ab0','#f5f8ff'],fg:'#ffffff',line:'#0d1b45'},
+ Coal:{g:['#1c1a20','#151318','#2a2730'],s:['#6a5a8a','#b06ad0','#ff6f8a','#ffa860','#ffe070','#80e8c0','#ffffff'],fg:'#ffffff',line:'#1c1a20'},
+ Mist:{g:['#dcefe6','#cbe5d9','#eaf7f0'],s:['#0c4a50','#12907a','#ff7a5a','#a98bff','#ffc24a','#ff9fc4','#ffffff'],fg:'#07343a',line:'#0c4a50'},
+ Lilac:{g:['#e4dcff','#d6caff','#f0ebff'],s:['#2a1580','#5a3cf0','#12a58a','#ff6f9a','#ffb03a','#7fd4ff','#ffffff'],fg:'#1b0a5a',line:'#2a1580'},
+ Butter:{g:['#fff0b0','#ffe894','#fff7d0'],s:['#5a2a6a','#d0407a','#ff7a4a','#1fa590','#6a8cff','#ffb0c8','#ffffff'],fg:'#3a1548',line:'#5a2a6a'},
  Paper:{g:['#fbf7ee','#f3ecdc','#fffdf8'],s:['#1d1a4f','#e0245a','#2447ff','#0f9a6a','#ff8a2b','#ffd12e'],fg:'#1d1a4f',line:'#1d1a4f'}};
