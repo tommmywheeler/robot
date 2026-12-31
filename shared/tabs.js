@@ -12,6 +12,7 @@ const TABS = [
   ['five.html', 'Data layer'],
   ['six.html', 'Simple systems'],
   ['seven.html', 'Multicolour'],
+  ['night.html', '250'],
   ['marks.html', 'Marks'],
   ['logo.html', 'Logo'],
   ['shape.html', 'Triangle'],
