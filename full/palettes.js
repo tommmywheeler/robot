@@ -31,4 +31,11 @@ const FPAL={
  Mist:{g:['#dcefe6','#cbe5d9','#eaf7f0'],s:['#0c4a50','#12907a','#ff7a5a','#a98bff','#ffc24a','#ff9fc4','#ffffff'],fg:'#07343a',line:'#0c4a50'},
  Lilac:{g:['#e4dcff','#d6caff','#f0ebff'],s:['#2a1580','#5a3cf0','#12a58a','#ff6f9a','#ffb03a','#7fd4ff','#ffffff'],fg:'#1b0a5a',line:'#2a1580'},
  Butter:{g:['#fff0b0','#ffe894','#fff7d0'],s:['#5a2a6a','#d0407a','#ff7a4a','#1fa590','#6a8cff','#ffb0c8','#ffffff'],fg:'#3a1548',line:'#5a2a6a'},
+ /* louder mixes */
+ Parrot:{g:['#ff3b2f','#e92c21','#ff5a4d'],s:['#1a1a6e','#0a7cff','#00b38a','#8fe03a','#ffe23a','#ffb3d9','#fff8ea'],fg:'#ffffff',line:'#1a1a6e'},
+ Miami:{g:['#00b8c4','#00a5b2','#2accd6'],s:['#3b0a7a','#b01fe0','#ff2f92','#ff6f4d','#ffb52e','#ffe98a','#ffffff'],fg:'#1f0650',line:'#3b0a7a'},
+ Bauhaus:{g:['#f6efe0','#ebe1cc','#fdf9f0'],s:['#141414','#1c4fd8','#e02a22','#ff7f2a','#f7c325','#f3a6c2','#ffffff'],fg:'#141414',line:'#141414'},
+ Sweets:{g:['#a8f0d8','#93e6cb','#c4f7e6'],s:['#4a1a9a','#ff2f86','#ff7a3d','#2f9bff','#ffd23f','#ffb0dc','#fffdf2'],fg:'#2b0c66',line:'#4a1a9a'},
+ Festival:{g:['#7a1fff','#6a12ec','#9040ff'],s:['#1f0560','#ff2f6d','#ff7a1f','#ffd21f','#3be08a','#39d5ff','#fff0fa'],fg:'#ffffff',line:'#1f0560'},
+ Lemonade:{g:['#fff25c','#fbe93c','#fff78c'],s:['#1b2a8a','#e6247a','#ff6a2e','#12b0a0','#4f8dff','#ffa9cf','#ffffff'],fg:'#1a1f5c',line:'#1b2a8a'},
  Paper:{g:['#fbf7ee','#f3ecdc','#fffdf8'],s:['#1d1a4f','#e0245a','#2447ff','#0f9a6a','#ff8a2b','#ffd12e'],fg:'#1d1a4f',line:'#1d1a4f'}};

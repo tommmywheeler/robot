@@ -11,6 +11,7 @@ const TABS = [
   ['four.html', 'Round four'],
   ['five.html', 'Data layer'],
   ['six.html', 'Simple systems'],
+  ['seven.html', 'Multicolour'],
   ['marks.html', 'Marks'],
   ['logo.html', 'Logo'],
   ['shape.html', 'Triangle'],
