@@ -1,13 +1,11 @@
 'use strict';
 const{GROUPS,C50}=(()=>{
 const{nz,E,all,stp,nxt,frc,rnd,p0,B,at,T,pts,near,seg,bones,patch,edge,inks,blockpal,fx,disc}=Kit;
+const{dots,ground,last,cold,classic,by,css,lum,px,LW,start,tag,pc,nm,knob,hull,grow,inside,bbox,half,rects,inR,photo,outline,VIO,PNK,INK,LIL,SUN}=Draw;
 const GROUPS=[
  ['dot','Dots on top of pixels','Two layers. The square pixels carry one thing, and a grid of dots above them carries another.'],
  ['heat','Heat trails, further','What movement leaves behind: blown, soaked, dated, drawn round.'],
  ['tool','The labelling tool','Boxes, polygons, points, brushes and tags. The things people actually draw when they label data.']];
-/* ---- dots. d(q) gives a function that returns [colour, size 0 to 1] for the dot at a pixel; g(q) the pixel below */
-const dots=(d,g,set)=>q=>{const P=p0(q),D=d(q,P),U=g&&g(q,P);if(set)Object.assign(q.dots,set(q));all(q,(i,x,y)=>{const m=q.Z.m[i],u=q.Z.u[i];q.a[i]=U?U(i,x,y,m,u):B(q,i);const v=D(i,x,y,m,u);if(v){q.dc[i]=v[0];q.dz[i]=clamp(v[1])*255}})};
-const ground=(q,P)=>(i,x,y,m,u)=>stp(P.g,u),last=P=>P.s[P.s.length-1];
 const DOT=[
 {n:'White dots, one each',pal:'Jelly',why:'A dot on every pixel. The colour says what it is, the dot says how bright it is.',f:dots((q,P)=>(i,x,y,m,u)=>[last(P),m?.2+u*.65:.16])},
 {n:'Ink dots',pal:'Sorbet',why:'The other way round: dark dots that grow in the shadows, like newsprint over flat colour.',f:dots((q,P)=>(i,x,y,m,u)=>[P.s[0],m?.95-u*.85:.14])},
@@ -31,10 +29,6 @@ const DOT=[
 {n:'Robot, white dots',pal:'Fiesta',src:'robot2',why:'The robot with a dot on every pixel, sized by the light.',f:dots((q,P)=>(i,x,y,m,u)=>[last(P),m?.2+u*.65:.16])}];
 DOT.forEach(L=>{L.dots=1;L.rows??=44;L.k='dot'});
 /* ---- heat */
-const cold=(q,i,P)=>q.Z.m[i]?(q.Z.u[i]<.5?P.g[1]:P.g[2]):P.g[0];
-/* the F19 recipe itself: quick, dithered, straight from the film */
-const classic=o=>q=>{const P=p0(q),R=o||P.s,n=R.length;all(q,i=>{const h=q.G.heat[i];if(h>.07){q.a[i]=R[clamp(h*n*1.05|0,0,n-1)];q.b[i]=P.g[0];q.s[i]=h<.34?q.S.dither:0;q.p[i]=9;return}q.a[i]=cold(q,i,P);q.b[i]=P.g[q.Z.m[i]?0:2];q.s[i]=q.S.dot})};
-const by=(h,R,lo=.08,hi=.85)=>R[clamp((h-lo)/(hi-lo)*R.length|0,0,R.length-1)];
 const HEAT=[
 {n:'F19 on violet',pal:'Ultra party',why:'The exact F19 recipe, quick and grainy, on SCALE purple.',f:q=>classic(p0(q).s.slice(1))(q)},
 {n:'F19 on pink',pal:'Jelly',why:'The same recipe with cold colours first, on hot pink.',f:classic()},
@@ -43,7 +37,7 @@ const HEAT=[
 {n:'Dated by colour',pal:'Night market',flip:1,why:'The colour is the moment something last moved. New layers cover old ones, like rock.',f(q){const P=p0(q),A=fx(q,'age').a;all(q,i=>{q.a[i]=A[i]<0?cold(q,i,P):rnd(P.s,Math.floor(A[i]*2.6))})}},
 {n:'Warmer, colder',pal:'Paper',flip:1,why:'Getting lighter is warm, getting darker is cool. You can read which way things went.',f(q){const P=p0(q),A=fx(q,'sign').a;all(q,i=>{const h=A[i];q.a[i]=h>.08?by(h,[P.s[5],P.s[4],P.s[1]],.08,.6):h<-.08?by(-h,[P.s[3],P.s[2],P.s[0]],.08,.6):cold(q,i,P)})}},
 {n:'Blown sideways',pal:'Aurora',flip:1,why:'The trail gets caught by a wind and streams off to the right.',f(q){const P=p0(q),A=fx(q,'wind').a;all(q,i=>{const h=A[i];q.a[i]=h>.1?by(h,[P.s[0],P.s[1],P.s[2],P.s[3],P.s[4],P.s[6]],.1,.75):cold(q,i,P)})}},
-{n:'Flames',pal:'Circus',flip:1,why:'Heat rises. Everything that moves catches light for a second.',more:['#2a0410'],f(q){const P=p0(q),A=fx(q,'rise').a,d=q.K.extra[0];all(q,i=>{const h=A[i];q.a[i]=h>.12?by(h,[P.s[0],P.s[1],P.s[2],P.g[0],P.s[6]],.12,.7):q.Z.m[i]?P.s[0]:d})}},
+{n:'Flames',pal:'Circus',fg:'#ffffff',flip:1,why:'Heat rises. Everything that moves catches light for a second.',more:['#2a0410'],f(q){const P=p0(q),A=fx(q,'rise').a,d=q.K.extra[0];all(q,i=>{const h=A[i];q.a[i]=h>.12?by(h,[P.s[0],P.s[1],P.s[2],P.g[0],P.s[6]],.12,.7):q.Z.m[i]?P.s[0]:d})}},
 {n:'Soaking in',pal:'Riviera',flip:1,why:'The heat spreads outwards like ink in wet paper, in clean bands.',f(q){const P=p0(q),A=fx(q,'soak').a;all(q,i=>{const h=A[i];q.a[i]=h>.05?by(h,[P.g[2],P.s[4],P.s[3],P.s[2],P.s[1],P.s[0]],.05,.6):cold(q,i,P)})}},
 {n:'Contours of heat',pal:'Gala',flip:1,why:'The same soak, drawn as a map: soft fills with a line round every level.',f(q){const P=p0(q),A=fx(q,'soak').a;all(q,i=>{const h=A[i];q.a[i]=h>.05?by(h,[P.g[2],P.s[5],P.s[4],P.s[3],P.s[2]],.05,.6):P.g[0];q.b[i]=P.s[0];q.s[i]=q.S.line})}},
 {n:'Movement reveals',pal:['Ultra party','Sorbet'],flip:1,more:['#2f11b0','#3a18cf','#5a35f7','#7355ff'],why:'The film sits in quiet purple. Move, and that part comes alive in full colour, then fades.',f(q){const P=q.K.P;all(q,(i,x,y)=>{const h=q.Z.long[i];q.a[i]=h>.1+hash(x,y)*.16?B(q,i,P[1]):q.Z.m[i]?stp(q.K.extra,q.Z.u[i]):P[0].g[0]})}},
@@ -58,18 +52,6 @@ const HEAT=[
 {n:'Robot, soaking in',pal:'Gala',src:'robot2',why:'The robot’s movement spreading through the workshop.',f(q){const P=p0(q),A=fx(q,'soak').a;all(q,i=>{const h=A[i];q.a[i]=h>.05?by(h,[P.g[2],P.s[5],P.s[4],P.s[3],P.s[2],P.s[1]],.05,.6):q.Z.m[i]?P.s[0]:P.g[0]})}}];
 HEAT.forEach(L=>L.k='heat');
 /* ---- the labelling tool. The pixels are the photo; everything drawn on it is flat, square and part of the brand */
-const css=(q,i)=>Colour.HX(q.K.C[i]),lum=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]),px=(q,p)=>[(Math.round(p[0])+.5)*q.cell,(Math.round(p[1])+.5)*q.cell],LW=q=>Math.max(1.5,q.H*.0052);
-const start=q=>{const x=q.x;q.used=Colour.lay(x,q.W,q.H).map(l=>[l.X-4,l.y-l.S*.8,x.measureText(l.p).width+8,l.S]);x.lineWidth=LW(q);x.lineJoin='miter';x.textAlign='left';x.textBaseline='middle';return x};
-const tag=(q,s,X,Y,ci,o={})=>{const x=q.x,fs=q.H*(o.fs||.034);x.font=`700 ${fs}px NeueBit`;const w=x.measureText(s).width+fs*.7,h=fs*1.25;let bx=o.right?X-w:X,by=o.below?Y:Y-h;bx=clamp(bx,0,q.W-w);if(by<0||by+h>q.H||q.used.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]&&by+h>b[1]))return 0;q.used.push([bx,by,w,h]);x.fillStyle=css(q,ci);x.fillRect(bx,by,w,h);x.fillStyle=lum(q.K.C[ci])>.3?'#140a33':'#ffffff';x.fillText(s,bx+fs*.35,by+h*.54);return[bx,by,w,h]};
-const pc=(q,i)=>'0.'+(90+Math.round(8*(.5+.5*Math.sin(q.t*.8+i*2)))),nm=(q,i)=>(q.G.T.names[i]||'POINT '+(i+1)).toUpperCase(),knob=(q,X,Y,c,s=.011)=>{const x=q.x,z=q.H*s;x.fillStyle='#ffffff';x.fillRect(X-z,Y-z,z*2,z*2);x.strokeStyle=css(q,c);x.strokeRect(X-z,Y-z,z*2,z*2)};
-const hull=L=>{const P=L.map(p=>p.slice()).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),h=S=>{const o=[];for(const p of S){while(o.length>1&&cr(o[o.length-2],o[o.length-1],p)<=0)o.pop();o.push(p)}o.pop();return o};return[...h(P),...h(P.reverse())]};
-const grow=(H,k)=>{const cx=H.reduce((a,p)=>a+p[0],0)/H.length,cy=H.reduce((a,p)=>a+p[1],0)/H.length;return H.map(([x,y])=>{const d=Math.hypot(x-cx,y-cy)||1;return[x+(x-cx)/d*k,y+(y-cy)/d*k]})},inside=(H,x,y)=>{let o=false;for(let i=0,j=H.length-1;i<H.length;j=i++){const[a,b]=H[i],[c,d]=H[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)o=!o}return o};
-const bbox=(q,k=7)=>{const L=pts(q).map(a=>a[0]),X=L.map(p=>p[0]),Y=L.map(p=>p[1]);return[clamp(Math.min(...X)-k,1,q.c-2)|0,clamp(Math.min(...Y)-k,1,q.r-2)|0,clamp(Math.max(...X)+k,1,q.c-2)|0,clamp(Math.max(...Y)+k,1,q.r-2)|0]};
-const half=[[9,7],[7,8],[10,6],[6,6],[8,9]],rects=(q,k=1)=>pts(q).map(([p,i],j)=>{const[w,h]=half[j%5];return{i,j,x:Math.round(p[0]-w*k),y:Math.round(p[1]-h*k),w:Math.round(w*2*k),h:Math.round(h*2*k)}}),inR=(R,x,y)=>x>=R.x&&x<R.x+R.w&&y>=R.y&&y<R.y+R.h;
-const photo=q=>{const X=q.K.extra;all(q,i=>{q.a[i]=q.Z.m[i]?stp(X.slice(1),q.Z.u[i]):X[0]})};
-/* the outline of a set of pixels, drawn along their edges */
-const outline=(q,f)=>{const x=q.x,s=q.cell;x.beginPath();for(let y=0,i=0;y<q.r;y++)for(let X=0;X<q.c;X++,i++){const a=f(i);if(X<q.c-1&&f(i+1)!==a){x.moveTo((X+1)*s,y*s);x.lineTo((X+1)*s,(y+1)*s)}if(y<q.r-1&&f(i+q.c)!==a){x.moveTo(X*s,(y+1)*s);x.lineTo((X+1)*s,(y+1)*s)}}x.stroke()};
-const VIO=['#4b22f0','#2f11b0','#5a35f7','#8f74ff','#c9bdff'],PNK=['#ff9ccb','#e0508f','#ff7ab4','#ffc3de','#ffe9f3'],INK=['#100a26','#1d1442','#33256b','#5a45a8','#9a86e8'],LIL=['#d9ccff','#8d6cf0','#b79dff','#eadfff','#ffffff'],SUN=['#ffd338','#e09a00','#ffbe1a','#ffe98a','#fff8dc'];
 const TOOLS=['BOX','POLYGON','POINT','BRUSH'];
 const TOOL=[
 {n:'The whole toolbar',pal:'Ultra party',more:VIO,why:'The tool itself becomes the visual. It picks box, polygon, point and brush in turn and labels the same film with each.',f(q){photo(q);const P=p0(q),k=Math.floor(q.t*.9)%4,C=P.s.slice(1,6);q.tool=k;if(k===0){const R=rects(q);all(q,(i,x,y)=>{for(const r of R)if(inR(r,x,y)&&q.Z.m[i]){q.a[i]=rnd(C,r.j);break}})}else if(k===1){const H=grow(hull(pts(q).map(a=>a[0])),5);q.hull=H;all(q,(i,x,y)=>{if(inside(H,x,y)&&q.Z.m[i])q.a[i]=stp(C,q.Z.u[i])})}else if(k===3)bones(q,(i,x,y,b,j)=>{if(b<3.2)q.a[i]=rnd(C,j)})},over(q){const x=start(q),P=p0(q),k=q.tool,u=q.H/1080;const s=78*u,X0=40*u,Y0=(q.H-s*4)/2;x.fillStyle='#ffffff';x.fillRect(X0,Y0,s,s*4);for(let j=0;j<4;j++){const X=X0+s/2,Y=Y0+s*(j+.5),z=s*.22;if(j===k){x.fillStyle=css(q,P.s[1]);x.fillRect(X0,Y0+s*j,s,s)}x.strokeStyle=x.fillStyle=j===k?'#ffffff':'#160653';x.lineWidth=5*u;x.beginPath();if(j===0)x.strokeRect(X-z,Y-z,z*2,z*2);else if(j===1){x.moveTo(X-z,Y+z*.8);x.lineTo(X-z*.7,Y-z*.6);x.lineTo(X+z*.5,Y-z);x.lineTo(X+z,Y+z*.4);x.closePath();x.stroke()}else if(j===2){x.arc(X,Y,z*.65,0,7);x.fill()}else{x.lineWidth=13*u;x.lineCap='round';x.moveTo(X-z*.7,Y+z*.7);x.lineTo(X+z*.7,Y-z*.7);x.stroke();x.lineCap='butt'}}q.used.push([X0,Y0,s,s*4]);x.lineWidth=LW(q);if(k===0)rects(q).forEach(r=>{const c=rnd(P.s.slice(1,6),r.j);x.strokeStyle=css(q,c);x.strokeRect(r.x*q.cell,r.y*q.cell,r.w*q.cell,r.h*q.cell);tag(q,nm(q,r.i),r.x*q.cell-LW(q)/2,r.y*q.cell,c)});else if(k===1){const H=q.hull.map(p=>px(q,p));x.strokeStyle='#ffffff';x.beginPath();H.forEach(p=>x.lineTo(...p));x.closePath();x.stroke();H.forEach(p=>knob(q,...p,P.s[1]));tag(q,'SUBJECT  '+H.length+' POINTS',H[0][0],H[0][1]-14*u,P.s[5])}else if(k===2)pts(q).forEach(([p,i],j)=>{const[X,Y]=px(q,p),c=rnd(P.s.slice(1,6),j);x.fillStyle=css(q,c);x.beginPath();x.arc(X,Y,20*u,0,7);x.fill();tag(q,nm(q,i),X+28*u,Y+20*u,c)});else tag(q,'BRUSH  32',q.W-40*u,Y0,P.s[5],{right:1,below:1})}},
@@ -94,5 +76,5 @@ const TOOL=[
 {n:'Robot, labelled',pal:'Fiesta',more:INK,src:'robot2',why:'The robot with colour only inside its labels.',f(q){photo(q);const L=JOINT_NAMES,P=p0(q);q.R=['head','rhand','lsh','pelvis','rknee'].map((n,j)=>{const p=q.Z.P[L.indexOf(n)]||[-99,-99],[w,h]=[[7,8],[7,6],[8,7],[10,6],[6,7]][j];return{j,n:['HEAD','HAND','SHOULDER','HIPS','KNEE'][j],x:Math.round(p[0]-w),y:Math.round(p[1]-h),w:w*2,h:h*2}});all(q,(i,x,y)=>{for(const r of q.R)if(inR(r,x,y)){q.a[i]=B(q,i,P);break}})},over(q){const x=start(q),P=p0(q);q.used=[];q.R.forEach(r=>{const k=rnd([P.s[5],P.s[3],P.s[4],P.s[1],P.s[2]],r.j);x.strokeStyle=css(q,k);x.strokeRect(r.x*q.cell,r.y*q.cell,r.w*q.cell,r.h*q.cell);tag(q,r.n+'  '+pc(q,r.j),r.x*q.cell-LW(q)/2,r.y*q.cell,k)})}}];
 TOOL.forEach(L=>L.k='tool');
 const C50=[...DOT,...HEAT,...TOOL],N={dot:'D',heat:'H',tool:'L'},c={};
-C50.forEach(L=>{c[L.k]=(c[L.k]||0)+1;L.no=N[L.k]+String(c[L.k]).padStart(2,'0');const p=FPAL[[].concat(L.pal)[0]];L.g=p.g;L.hl??=p.hl||p.fg;L.flip=1;L.calm=1});
+C50.forEach(L=>{c[L.k]=(c[L.k]||0)+1;L.no=N[L.k]+String(c[L.k]).padStart(2,'0');const p=FPAL[[].concat(L.pal)[0]];if(L.more===VIO||L.more===INK)L.fg='#ffffff';else if([PNK,LIL,SUN].includes(L.more)&&p.fg==='#ffffff')L.fg='#1b0a4a';L.g=p.g;L.hl??=p.hl||p.fg;L.flip=1;L.calm=1});
 return{GROUPS,C50}})();

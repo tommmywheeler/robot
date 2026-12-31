@@ -12,10 +12,12 @@ const make=(L,o={})=>{const h=o.hue||0,fg=turn(L.fg,h),q=L.quiet&&turn(L.quiet,h
 /* ---------- the film, once per frame for each grid size ---------- */
 const grids=new Map(),film=()=>Film.get('landing');
 function read(c,r,n,src='landing'){const id=c+'x'+r+src;let G=grids.get(id);if(!G){if(grids.size>12)grids.delete(grids.keys().next().value);grids.set(id,G={st:{},v:new Float32Array(c*r),u:new Float32Array(c*r),all:new Float32Array(c*r),who:new Uint8Array(c*r),heat:new Float32Array(c*r),n:-1})}if(G.n===n)return G;
- const f=Film.get(src),px=f.read(c,r,G.st),sc=f.scene(),cut=G.sc!==sc,{v,u,who,heat,all}=G,hs=new Uint32Array(64),hg=new Uint32Array(64),dt=Math.min(.2,(n-G.n)/1000);let ns=0,ng=0;
+ const f=Film.get(src),px=f.read(c,r,G.st),sc=f.scene(),now0=G.sc!==sc&&(G.cutAt=n),/* the picture can lag a moment behind the clock, so a new shot gets a short while to settle before anything counts as movement */cut=n-G.cutAt<190||G.sc!==sc,{v,u,who,heat,all}=G,hs=new Uint32Array(64),hg=new Uint32Array(64),dt=Math.min(.2,(n-G.n)/1000);let ns=0,ng=0;
  for(let y=0,i=0;y<r;y++){let q=(r-1-y)*c*4;for(let x=0;x<c;x++,i++,q+=4){const l=(.2126*px[q]+.7152*px[q+1]+.0722*px[q+2])/255,w=px[q+3]>(who[i]&&!cut?95:140)?1:0,m=cut?l:v[i]+(l-v[i])*.55;heat[i]=cut?0:Math.max(heat[i]*Math.exp(-dt/.35),Math.min(1,Math.max(0,Math.abs(l-v[i])-.025)*9));v[i]=m;who[i]=w;if(w){hs[m*63|0]++;ns++}else{hg[m*63|0]++;ng++}}}
  const span=(h,n,a,b)=>{let s=0,lo=0,hi=1,k=0,f=0;for(;k<64;k++){s+=h[k];if(!f&&s>=n*a){lo=k/63;f=1}if(s>=n*b){hi=k/63;break}}return[lo,Math.max(hi,lo+.08)]},t=[...(ns?span(hs,ns,.08,.96):[.1,.8]),...(ng?span(hg,ng,.05,.97):[.05,.5])];G.lv=cut||!G.lv?t:G.lv.map((a,i)=>a+(t[i]-a)*.15);const L=G.lv;
  for(let i=0;i<v.length;i++){u[i]=who[i]?Math.pow(clamp((v[i]-L[0])/(L[1]-L[0])),.8)*.9999:clamp((v[i]-L[2])/(L[3]-L[2]))*.9999;all[i]=Math.pow(clamp((v[i]-L[2]*.6)/(L[1]-L[2]*.6)),.85)*.9999}
+ /* a new shot arrives hot, in the shape of its subject, and cools from there */
+ if(!cut&&G.wait)for(let i=0;i<v.length;i++)heat[i]=who[i]?.45+u[i]*.55:heat[i];G.wait=cut;
  G.n=n;G.sc=sc;const T=(TRACKS[src]||[])[sc]||{p:[[]],l:[],small:[]};T.small||=T.p[0].map(()=>0);T.names||=T.p[0].map(()=>'');const fr=clamp(f.frame()-(src==='landing'?CUTS[sc]:0),0,T.p.length-1),b=G.st.box;G.T=T;G.P=T.p[fr].map(([x,y])=>[(x*f.w-b[0])/b[2]*c,(y*f.h-b[1])/b[3]*r]);return G}
 /* ---------- the headline ---------- */
 const lay=(x,W,H)=>{const u=H/1080,S=118*u,lh=S*1.06;x.font=`400 ${S}px Agrandir`;x.textAlign='left';x.textBaseline='alphabetic';return TEXT.map((p,j)=>({p,X:W/2-x.measureText(p).width/2,y:H/2+(j-1)*lh+S*.8,S}))};

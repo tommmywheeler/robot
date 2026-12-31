@@ -25,6 +25,11 @@ const FX={
  rise:{step:1,f:(q,s)=>{const{c,n}=q,o=s.a.slice();for(let i=0;i<n;i++){const d=i+c+(hash(i%c,q.Z.tick>>1)*3|0)-1;s.a[i]=Math.max(q.Z.h[i],d<n?o[d]*.94:0)}}},
  /* the trail soaking outwards */
  soak:{step:1,f:(q,s)=>{const{c,r,n}=q;for(let k=0;k<3;k++){const o=s.a.slice();for(let i=0;i<n;i++){const x=i%c,m=(o[x?i-1:i]+o[x<c-1?i+1:i]+o[i>=c?i-c:i]+o[i<n-c?i+c:i])/4;s.a[i]=m*.985}}for(let i=0;i<n;i++)s.a[i]=Math.max(s.a[i],q.Z.h[i])}},
+ /* the trail running down, or drifting up and to the right like the icon */
+ drip:{step:1,f:(q,s)=>{const{c}=q,o=s.a.slice();for(let i=0;i<q.n;i++){const v=1+(hash(i%c,4)*3|0),j=i-c*v;s.a[i]=Math.max(q.Z.h[i],j>=0?o[j]*(.9+hash(i%c,9)*.06):0)}}},
+ climb:{step:1,f:(q,s)=>{const{c,n}=q,o=s.a.slice();for(let i=0;i<n;i++){const j=i+c-1;s.a[i]=Math.max(q.Z.h[i],i%c&&j<n?o[j]*.95:0)}}},
+ /* lengths of the links, one reading after another */
+ series:{step:1,f:(q,s)=>{s.L.push(q.G.T.l.slice(0,3).map(([a,b])=>Math.hypot(q.Z.P[a][0]-q.Z.P[b][0],q.Z.P[a][1]-q.Z.P[b][1])));if(s.L.length>64)s.L.shift()},reset:(q,s)=>s.L||=[]},
  /* getting lighter counts up, getting darker counts down */
  sign:{f:(q,s,dt)=>{const v=q.G.v;s.p||=v.slice();const k=Math.exp(-dt/.7);for(let i=0;i<q.n;i++){const d=(v[i]-s.p[i])*7;s.a[i]=clamp(s.a[i]*k+(Math.abs(d)>.12?d*.5:0),-1,1);s.p[i]=v[i]}},reset:(q,s)=>s.p=q.G.v.slice()},
  /* where the tracked points have been */

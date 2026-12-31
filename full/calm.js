@@ -4,11 +4,11 @@
 const Calm=(()=>{
 const N4=(i,x,y,c,r)=>[x?i-1:i,x<c-1?i+1:i,y?i-c:i,y<r-1?i+c:i];
 function read(G,c,r,now){const n=c*r;let Z=G.Z;if(!Z)Z=G.Z={c,r,v:new Float32Array(n),u:new Float32Array(n),w:new Float32Array(n),m:new Uint8Array(n),h:new Float32Array(n),long:new Float32Array(n),P:[],seg:new Map(),blk:new Map(),split:new Map(),tick:0,at:-1e9,now:-1};
- if(Z.now===now)return Z;const dt=clamp((now-Z.now)/1000,0,.1),cut=Z.sc!==G.sc||Z.now<0,k=cut?1:1-Math.exp(-dt/.13),X=G.X;Z.now=now;Z.sc=G.sc;Z.cut=cut;
+ if(Z.now===now)return Z;const dt=clamp((now-Z.now)/1000,0,.1),sc=G.sc+(now-G.cutAt<190?'*':''),cut=Z.sc!==sc||Z.now<0||now-G.cutAt<190,k=cut?1:1-Math.exp(-dt/.13),X=G.X;Z.now=now;Z.sc=sc;Z.cut=cut;
  /* when the whole camera moves, only what moves more than the rest counts as heat */
  let hm=0;for(let i=0;i<n;i++)hm+=G.heat[i];hm=hm/n*.5;
  for(let y=0,i=0;y<r;y++)for(let x=0;x<c;x++,i++){Z.w[i]+=(X.m[i]-Z.w[i])*k;const m=Z.w[i]>(Z.m[i]&&!cut?.34:.6)?1:0,q=m!==Z.m[i]||cut;Z.m[i]=m;Z.v[i]=q?G.u[i]:Z.v[i]+(G.u[i]-Z.v[i])*k;if(q||Math.abs(Z.v[i]-Z.u[i])>.055)Z.u[i]=Z.v[i];
-  let h=G.heat[i]*2;for(const j of N4(i,x,y,c,r))h+=G.heat[j];h=cut?0:clamp((h/6-.14-hm)*1.25);const a=Z.h[i]*Math.exp(-dt/.6),b=Z.long[i]*Math.exp(-dt/1.5);Z.h[i]=cut?0:h>a?a+(h-a)*.4:a;Z.long[i]=h>b?b+(h-b)*.4:b}
+  let h=G.heat[i]*2;for(const j of N4(i,x,y,c,r))h+=G.heat[j];h=cut?0:clamp((h/6-.1-hm*.8)*1.5);const a=Z.h[i]*Math.exp(-dt/.6),b=Z.long[i]*Math.exp(-dt/1.5);Z.h[i]=cut?0:h>a?a+(h-a)*.4:a;Z.long[i]=h>b?b+(h-b)*.4:b}
  const p=1-Math.exp(-dt/.09);Z.P=G.P.map((a,i)=>cut||!Z.P[i]?a.slice():[Z.P[i][0]+(a[0]-Z.P[i][0])*p,Z.P[i][1]+(a[1]-Z.P[i][1])*p]);
  if(cut||now-Z.at>80){Z.at=now;Z.tick++}return Z}
 /* patches: a fixed set of seeds, each holding on to the pixels most like it. S is roughly how wide a patch is */
