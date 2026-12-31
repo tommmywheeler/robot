@@ -11,6 +11,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `colour.html` | **Colour.** Fifty colourways for S02 in five groups, all playing the same moment. Keep the good ones, open any of them large, change the label colour or turn every colour at once |
 | `full.html` | **Full colour.** Fifty more for S02, each with its own rule for where colour goes: echoes, patches, time, panels, labels, direction, print and play |
 | `more.html` | **Round two.** 85 looks that take the picked full colour ideas further, read through `full/calm.js` so nothing flickers |
+| `three.html` | **Round three.** 60 looks: dots on top of pixels, further heat trails, and the shapes of a labelling tool. Shared helpers are in `full/kit.js` |
 | `marks.html` | **Marks.** Fourteen ways to fill a pixel on the live robot, each showing something real about the picture. Eight palettes to try on all of them |
 | `logo.html` | **Logo.** Four simple one-colour pixel animations for the logo, each with a way in and a way out. T02 on Brand visuals can use any of them |
 | `shape.html` | **Triangle.** Twenty-four experiments with the doubling triangle icon: moving, as a pattern, and on the films |

@@ -11,21 +11,7 @@ const GROUPS=[
  ['wheel','Pinwheels','From F31. Slices of colour turning round the things being tracked.'],
  ['plate','Printing plates','From F37. A few inks, slightly out of place.'],
  ['weave','Woven','From F41. The picture as cloth.']];
-const nz=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),q=t=>t*t*(3-2*t),u=q(x-a),v=q(y-b);return mix(mix(hash(a,b,5),hash(a+1,b,5),u),mix(hash(a,b+1,5),hash(a+1,b+1,5),u),v)},E=x=>{x=clamp(x);return x*x*(3-2*x)};
-const all=(q,f)=>{for(let y=0,i=0;y<q.r;y++)for(let x=0;x<q.c;x++,i++)f(i,x,y)},stp=(s,u)=>s[clamp(u*s.length|0,0,s.length-1)],nxt=(s,u)=>s[Math.min(s.length-1,(u*s.length|0)+1)],frc=(s,u)=>(u*s.length)%1,rnd=(s,k)=>s[((Math.floor(k)%s.length)+s.length)%s.length];
-const p0=q=>q.K.P[0],B=(q,i,P=p0(q))=>q.Z.m[i]?stp(P.s,q.Z.u[i]):stp(P.g,q.Z.u[i]),at=(q,x,y)=>clamp(Math.round(y),0,q.r-1)*q.c+clamp(Math.round(x),0,q.c-1),T=(z,t=0)=>Math.round(clamp(z)*63)+(((t%4)+4)%4)*64;
-const pts=q=>q.Z.P.map((p,i)=>[p,i]).filter(([,i])=>!q.G.T.small[i]),near=(L,x,y,f=Math.hypot)=>{let b=1e9,k=0;for(let j=0;j<L.length;j++){const d=f(x-L[j][0][0],y-L[j][0][1]);if(d<b){b=d;k=j}}return[k,b]};
-const seg=(x,y,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],t=clamp(((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy+.01));return[Math.hypot(x-A[0]-dx*t,y-A[1]-dy*t),t]};
-/* nearest bone: how far away, which one, how far along it */
-const bones=(q,f)=>{const L=q.G.T.l,V=q.Z.P;all(q,(i,x,y)=>{let b=1e9,k=0,a=0;for(let j=0;j<L.length;j++){const[d,t]=seg(x,y,V[L[j][0]],V[L[j][1]]);if(d<b){b=d;k=j;a=t}}f(i,x,y,b,k,a)})};
-const patch=(S,f)=>q=>{const A=Calm.patches(q.Z,S);all(q,(i,x,y)=>f(q,i,x,y,A.seeds[A.id[i]],A.id[i],A))};
-const edge=(q,A,i,x,y,dx,dy)=>{const X=x+dx,Y=y+dy;return X>=0&&Y>=0&&X<q.c&&Y<q.r&&A.id[Y*q.c+X]!==A.id[i]};
-/* inks: eight colours from three, mixed like ink on paper or like light on black */
-const inks=(bg,L,light)=>{const h=s=>[1,3,5].map(k=>parseInt(s.slice(k,k+2),16)),o=[];for(let k=0;k<8;k++){let c=h(bg);L.forEach((l,j)=>{if(k>>j&1){const v=h(l);c=c.map((a,n)=>light?255-(255-a)*(255-v[n])/255:a*v[n]/255)}});o.push('#'+c.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join(''))}return o};
-const plates=(off,lim,extra)=>q=>{const X=q.K.extra;all(q,(i,x,y)=>{let k=0;off.forEach(([a,b],j)=>{const n=at(q,x+(typeof a==='function'?a(q):a),y+(typeof b==='function'?b(q):b));if(q.Z.m[n]&&q.Z.u[n]<lim[j])k|=1<<j});q.a[i]=X[k];extra&&extra(q,i,x,y,k,X)})};
-const heat=(o={})=>q=>{const P=p0(q),H=o.long?q.Z.long:q.Z.h,R=o.order||P.s,n=R.length;all(q,(i,x,y)=>{const h=H[i];if(h>.09){const k=clamp((h-.09)/.8*n|0,0,n-1);q.a[i]=o.order?P.s[R[k]]:R[k];q.b[i]=k?(o.order?P.s[R[k-1]]:R[k-1]):P.g[0];const f=((h-.09)/.8*n)%1;q.s[i]=o.mark?q.S[o.mark]:0;q.p[i]=o.mark==='dither'?(1-f)*10:o.mark==='tri'?T(1-f*.7):o.mark==='steps'?255-f*200:0;return}
- const m=q.Z.m[i];if(o.show)q.a[i]=B(q,i);else{q.a[i]=m?(q.Z.u[i]<.5?P.g[1]:P.g[2]):P.g[0];q.b[i]=m?P.g[0]:P.g[2];q.s[i]=o.plain?0:q.S.dot}})};
-const blockpal=(q,k)=>q.K.P[((k%q.K.P.length)+q.K.P.length)%q.K.P.length];
+const{nz,E,all,stp,nxt,frc,rnd,p0,B,at,T,pts,near,seg,bones,patch,edge,inks,plates,heat,blockpal}=Kit;
 const C50=[
 /* ---- patchwork */
 {n:'Stained glass, steady',k:'patch',pal:'Night market',flip:1,why:'The same idea as before with the flicker gone. Every pane keeps its colour for the whole shot.',f:patch(12,(q,i,x,y,s)=>{const P=p0(q);q.a[i]=rnd(P.s,s.k);q.b[i]=P.g[1];q.s[i]=q.S.line})},
