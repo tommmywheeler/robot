@@ -22,3 +22,4 @@ figcaption{display:flex;gap:.55em;align-items:baseline;padding-top:9px;font-size
 #copied{min-height:1.2em;font-size:14px;color:#66665f;margin-top:6px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#bar{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){#filters,#wall{padding-left:12px;padding-right:12px}.grid{grid-template-columns:1fr}#view{padding:12px;overflow:auto;grid-template-rows:auto auto;align-content:start}#stagebox{container-type:inline-size}#big{width:100%}#bar{grid-template-columns:1fr}#acts{justify-content:flex-start}}
+#filters .subject{margin-left:0}#filters button:not(.subject)+.subject{margin-left:auto}
