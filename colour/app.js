@@ -27,6 +27,7 @@ let t=calm?4.2:1.2,last=0,turn=0;const fit=(cv,max)=>{const w=cv.clientWidth,k=M
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(document.hidden)return;if(!calm)t+=dt;Colour.steer(t,calm||COLOUR.hold);
  if(at>=0){fit($('#big'),1920)&&Colour.draw(vx,$('#big').width,$('#big').height,big,t,n);return}
  const L=TILES.filter(T=>seen.has(T)&&!T.fig.hidden),t0=performance.now();for(let i=0;i<L.length&&(i<1||performance.now()-t0<14);i++){const T=L[turn++%L.length];if(fit(T.cv,960))T.ok=Colour.draw(T.x,T.cv.width,T.cv.height,T.K,t,n)}}
+if(window.NOLABEL)$('#labels').parentElement.hidden=true;if(window.Full===undefined&&typeof Full!=='undefined')Full.still=calm;
 window.COLOUR={TILES,show,shut,hold:false,get t(){return t},set t(v){t=v}};
 Promise.all([document.fonts.load('20px Agrandir'),document.fonts.load('700 20px NeueBit')]).finally(()=>{marks();requestAnimationFrame(frame)});
 }

@@ -12,6 +12,7 @@ A real-time 3D robot in a workshop, seen through a number-tile filter. Each expe
 | `full.html` | **Full colour.** Fifty more for S02, each with its own rule for where colour goes: echoes, patches, time, panels, labels, direction, print and play |
 | `marks.html` | **Marks.** Fourteen ways to fill a pixel on the live robot, each showing something real about the picture. Eight palettes to try on all of them |
 | `logo.html` | **Logo.** Four simple one-colour pixel animations for the logo, each with a way in and a way out. T02 on Brand visuals can use any of them |
+| `shape.html` | **Triangle.** Twenty-four experiments with the doubling triangle icon: moving, as a pattern, and on the films |
 | `styles.html` | **Style tests.** The style on video, project imagery, research thumbnails, a colour system and photography, with one bar that changes them all. Colours and prompts are in `styles/data.js` and `styles/pix.js` |
 | `experiments.html` | **Experiments.** Hundreds of small visual tests on one even pixel grid, grouped by subject. Start here is a shortlist; hearts keep favourites in your browser. How to add one is in `experiments/README.md` |
 | `keyboard.html` | **Keyboard.** Arrow keys move the hand, W/S reach, A/D turn, Space grips, 1/2/3 pick the arm |

@@ -1,7 +1,7 @@
 'use strict';
 /* Full colour for S02. A look here is a rule for where colour goes, not just a palette. Each rule fills four numbers per pixel: colour, partner colour, mark, and how much of the mark. The graphics card draws them all in one go */
 const Full=(()=>{
-const S={none:0,dot:1,plus:2,steps:3,levels:4,facet:5,line:6,grain:7,dither:8,net:9,ring:10,check:11,half:12},E=x=>{x=clamp(x);return x*x*(3-2*x)};
+const S={none:0,dot:1,plus:2,steps:3,levels:4,facet:5,line:6,grain:7,dither:8,net:9,ring:10,check:11,half:12,tri:13,icon:14},E=x=>{x=clamp(x);return x*x*(3-2*x)};
 const LY=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]),CR=(a,b)=>{a=LY(a);b=LY(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
 const fitLCH=(L,C,H)=>{let k=C,o;do{o=fromLCH(L,k,H);k*=.95}while(k>.008&&!o.every(v=>v>=-.002&&v<=1.002));return o.map(v=>Math.round(unlin(clamp(v,0,1))))};
 const turn=(c,d)=>{if(!d)return c;const[L,C,H]=toLCH(c);return C<.02?c:fitLCH(L,C,H+d)};
@@ -16,7 +16,7 @@ if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compi
  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D A,B;uniform vec2 n;uniform float H,cell;
 bool bit(float v,float b){return mod(floor(v/b+.001),2.)>.5;}
 float bay(vec2 g){vec2 a=mod(g,2.),b=floor(g*.5);float x=a.x+a.y-2.*a.x*a.y,y=b.x+b.y-2.*b.x*b.y;return 8.*x+4.*a.y+2.*y+b.y;}
-void main(){vec2 P=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/cell,t=floor(P),q=P-t,g=floor(q*9.);vec2 uv=(t+.5)/n;vec4 a=texture2D(A,uv),b=texture2D(B,uv);float s=floor(a.a*255.+.5),v=floor(b.a*255.+.5),f=v/255.;bool on=false;vec2 d=abs(g-4.);
+void main(){vec2 P=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/cell,t=floor(P),q=P-t,g=floor(q*9.);vec2 uv=(t+.5)/n;vec4 a=texture2D(A,uv),b=texture2D(B,uv);float s=floor(a.a*255.+.5),v=floor(b.a*255.+.5),f=v/255.;bool on=false;vec2 d=abs(g-4.);float cov=-1.;
  if(s==1.)on=max(d.x,d.y)<1.5;else if(s==2.)on=min(d.x,d.y)<.5&&max(d.x,d.y)<2.5;else if(s==3.)on=q.x<f&&1.-q.y<f;else if(s==4.)on=1.-q.y<f;
  else if(s==5.)on=v<.5?q.x+q.y<1.:v<1.5?q.x>q.y:v<2.5?q.x+q.y>=1.:q.x<=q.y;
  else if(s==6.)on=(bit(v,1.)&&g.y<1.5)||(bit(v,2.)&&g.x>6.5)||(bit(v,4.)&&g.y>6.5)||(bit(v,8.)&&g.x<1.5);
@@ -24,7 +24,8 @@ void main(){vec2 P=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/cell,t=floor(P),q=P-t,g
  else if(s==8.)on=bay(floor(q*4.))<v;
  else if(s==9.)on=max(d.x,d.y)<1.5||(bit(v,1.)&&d.x<.5&&g.y<4.)||(bit(v,2.)&&d.y<.5&&g.x>4.)||(bit(v,4.)&&d.x<.5&&g.y>4.)||(bit(v,8.)&&d.y<.5&&g.x<4.);
  else if(s==10.)on=max(d.x,d.y)>1.5&&max(d.x,d.y)<2.5;else if(s==11.)on=(q.x<.5)!=(q.y<.5);else if(s==12.)on=v<.5?q.x<.5:q.y<.5;
- gl_FragColor=vec4(on?b.rgb:a.rgb,1.);}`));gl.linkProgram(p);gl.useProgram(p);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ if(s>12.5){float ro=floor(v/64.),z=mod(v,64.)/63.;vec2 e=q-.5;e=ro<.5?e:ro<1.5?vec2(e.y,-e.x):ro<2.5?-e:vec2(-e.y,e.x);e+=.5;float k=cell/1.414,h=clamp((z-(1.-e.x)-e.y)*k+.5,0.,1.)*step(.004,z);if(s>13.5){h=clamp((1.-(1.-e.x)-e.y)*k+.5,0.,1.);vec2 m=vec2(.5-e.x,e.y-.5);if(m.x>=0.&&m.y>=0.)h=max(h,clamp((.5-m.x-m.y)*k+.5,0.,1.));}cov=h;}
+ gl_FragColor=vec4(cov>=0.?mix(a.rgb,b.rgb,cov):on?b.rgb:a.rgb,1.);}`));gl.linkProgram(p);gl.useProgram(p);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  U=Object.fromEntries(['A','B','n','H','cell'].map(k=>[k,gl.getUniformLocation(p,k)]));const tx=i=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};TA=tx(0);TB=tx(1);gl.uniform1i(U.A,0);gl.uniform1i(U.B,1)}
 function blit(A,B,c,r,W,H,cell){if(cv.width<W||cv.height<H){cv.width=Math.max(cv.width,W);cv.height=Math.max(cv.height,H)}gl.viewport(0,0,W,H);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);for(const[i,d]of[[0,A],[1,B]]){gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,c,r,0,gl.RGBA,gl.UNSIGNED_BYTE,d)}gl.uniform2f(U.n,c,r);gl.uniform1f(U.H,H);gl.uniform1f(U.cell,cell);gl.drawArrays(gl.TRIANGLES,0,3)}
 /* ---------- everything a rule might want to know about the frame, worked out once ---------- */
@@ -43,14 +44,14 @@ function study(G,c,r,now){if(G.xn===G.n)return;G.xn=G.n;const n=c*r,{who,u,v}=G;
 function make(L,o={}){const names=[].concat(L.pal),C=[],add=h=>{C.push(turn(typeof h==='string'?hex(h):h,o.hue));return C.length-1},P=names.map(n=>{const p=FPAL[n];return{g:p.g.map(add),s:p.s.map(add)}}),p0=FPAL[names[0]],fg=turn(hex(L.fg||p0.fg),o.hue),fam=p0.s.map(h=>tones(hex(h)).map(add)),line=add(L.line||p0.line||p0.s[0]);
  const extra=(L.more||[]).map(add);return{L,full:1,C,P,fam,line,extra,Q:C.map(c=>behind(c,fg,C[P[0].g[0]])),flip:L.flip?[[255,255,255],turn(hex(L.dark||'#1b0a4a'),o.hue)].map(F=>({F,Q:C.map(c=>behind(c,F,c))})):null,say:[],fg,hl:o.hl?hex(o.hl):turn(hex(L.hl||p0.hl||p0.fg),o.hue),hls:null,rig:L.rig||'off',p:[{g:p0.g.map(h=>turn(hex(h),o.hue)),s:p0.s.map(h=>turn(hex(h),o.hue)),gq:p0.g.map(h=>quiet(turn(hex(h),o.hue),fg))}]}}
 const bufs=new Map();
-function draw(x,W,H,K,t,now){const f=Colour.film();if(!f.ok||!gl)return false;const cell=Math.max(2,Math.round(H/60)),c=Math.ceil(W/cell),r=Math.ceil(H/cell),n=c*r,G=Colour.read(c,r,now),u=t%Colour.LOOP,e=u-1.3,end=Colour.LOOP-u,show=Math.min(E(e/1.1),E(end/.7)),words=Math.min(E((e-.5)/.6),E((end-.2)/.4)),M=Colour.mask(c,r,cell,W,H);study(G,c,r,now);
+function draw(x,W,H,K,t,now){const Z=K.L;if(Z.d){Z.d(x,W,H,t,K,now);return true}const src=Z.src||'landing',own=src!=='landing',pure=Z.pure,f=Film.get(src);if(!gl||!pure&&!f.ok)return false;if(own&&!pure&&f.el.paused&&!Full.still)f.el.play().catch(()=>{});const cell=Math.max(2,Math.round(H/(Z.rows||60))),c=Math.ceil(W/cell),r=Math.ceil(H/cell),n=c*r,G=pure?null:Colour.read(c,r,now,src),u=own||pure?4:t%Colour.LOOP,e=u-1.3,end=Colour.LOOP-u,show=Math.min(E(e/1.1),E(end/.7)),words=Math.min(E((e-.5)/.6),E((end-.2)/.4)),bare=own||pure||Z.bare,M=bare?new Uint8Array(n):Colour.mask(c,r,cell,W,H);if(!pure)study(G,c,r,now);
  let O=bufs.get(n);if(!O){O={a:new Uint8Array(n),b:new Uint8Array(n),s:new Uint8Array(n),p:new Uint8Array(n),A:new Uint8Array(n*4),B:new Uint8Array(n*4)};bufs.set(n,O)}const{a,b,s,p,A,B}=O;a.fill(0);b.fill(0);s.fill(0);p.fill(0);
- K.L.f({G,X:G.X,K,t,c,r,n,a,b,s,p,S,W,H,x,cell,sc:G.sc});
+ K.L.f({G,X:G&&G.X,K,t,c,r,n,a,b,s,p,S,W,H,x,cell});
  /* on the busiest ones each word picks white or dark for itself, by what is behind it */
  const wd=K.flip&&Colour.words(c,r,cell,W,H);if(wd){const s=new Float64Array(16),m=new Float64Array(16);for(let i=0;i<n;i++)if(wd[i]){s[wd[i]]+=LY(K.C[a[i]]);m[wd[i]]++}for(let k=1;k<16;k++)if(m[k]){const v=s[k]/m[k],w=K.say[k];K.say[k]=w===undefined?(v<.3?0:1):w===0?(v>.36?1:0):(v<.25?0:1)}}
  for(let y=0,i=0;y<r;y++)for(let X=0;X<c;X++,i++){let ai=a[i],bi=b[i],si=s[i],pi=p[i],q=0;if(hash(X,y,9)>=show){ai=hash(X,y,Math.floor(t*(3+hash(X,y)*6)))*(K.P[0].g.length+K.P[0].s.length)|0;si=0}else{if(si===6||si===9){const w=si===6;pi=0;if(y&&(a[i-c]!==ai)===w)pi|=1;if(X<c-1&&(a[i+1]!==ai)===w)pi|=2;if(y<r-1&&(a[i+c]!==ai)===w)pi|=4;if(X&&(a[i-1]!==ai)===w)pi|=8}q=M[i]&&hash(X,y,6)<words;if(q)si=0}const ca=q?(wd&&wd[i]?K.flip[K.say[wd[i]]].Q:K.Q)[ai]:K.C[ai],cb=K.C[bi],j=i*4;A[j]=ca[0];A[j+1]=ca[1];A[j+2]=ca[2];A[j+3]=si;B[j]=cb[0];B[j+1]=cb[1];B[j+2]=cb[2];B[j+3]=pi}
- if(K.rig!=='off')Colour.rig((X,Y,_,C)=>{if(X<0||Y<0||X>=c||Y>=r)return;const j=(Y*c+X)*4;A[j]=C[0];A[j+1]=C[1];A[j+2]=C[2];A[j+3]=0},G,K,c,r,E(e-.9),show,M);
- blit(A,B,c,r,W,H,cell);x.drawImage(cv,0,cv.height-H,W,H,0,0,W,H);if(K.rig==='box')Colour.tags(x,G,K,cell,r,E((e-1.5)/.4)*show,t);Colour.headline(x,W,H,wd?K.say.map(k=>K.flip[k].F):K.fg,e,end);return true}
+ if(K.rig!=='off'&&!pure)Colour.rig((X,Y,_,C)=>{if(X<0||Y<0||X>=c||Y>=r)return;const j=(Y*c+X)*4;A[j]=C[0];A[j+1]=C[1];A[j+2]=C[2];A[j+3]=0},G,K,c,r,E(e-.9),show,M);
+ blit(A,B,c,r,W,H,cell);x.drawImage(cv,0,cv.height-H,W,H,0,0,W,H);if(K.rig==='box'&&!pure)Colour.tags(x,G,K,cell,r,E((e-1.5)/.4)*show,t);if(!bare)Colour.headline(x,W,H,wd?K.say.map(k=>K.flip[k].F):K.fg,e,end);return true}
 /* the same page runs both sets */
-const m0=Colour.make,d0=Colour.draw;Colour.make=(L,o)=>L.f?make(L,o):m0(L,o);Colour.draw=(x,W,H,K,t,n,o)=>K.full?draw(x,W,H,K,t,n):d0(x,W,H,K,t,n,o);
-return{S}})();
+const m0=Colour.make,d0=Colour.draw;Colour.make=(L,o)=>L.f||L.d?make(L,o):m0(L,o);Colour.draw=(x,W,H,K,t,n,o)=>K.full?draw(x,W,H,K,t,n):d0(x,W,H,K,t,n,o);
+return{S,still:false}})();

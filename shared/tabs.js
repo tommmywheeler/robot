@@ -8,6 +8,7 @@ const TABS = [
   ['full.html', 'Full colour'],
   ['marks.html', 'Marks'],
   ['logo.html', 'Logo'],
+  ['shape.html', 'Triangle'],
   ['styles.html', 'Style tests'],
   ['experiments.html', 'Experiments'],
   ['keyboard.html', 'Keyboard'],
