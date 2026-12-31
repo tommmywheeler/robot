@@ -19,7 +19,10 @@ function read(c,r,n){const id=c+'x'+r;let G=grids.get(id);if(!G){if(grids.size>4
  G.n=n;G.sc=sc;const T=TRACKS.landing[sc],fr=clamp(f.frame()-CUTS[sc],0,T.p.length-1),b=G.st.box;G.T=T;G.P=T.p[fr].map(([x,y])=>[(x*f.w-b[0])/b[2]*c,(y*f.h-b[1])/b[3]*r]);return G}
 /* ---------- the headline ---------- */
 const lay=(x,W,H)=>{const u=H/1080,S=118*u,lh=S*1.06;x.font=`400 ${S}px Agrandir`;x.textAlign='left';x.textBaseline='alphabetic';return TEXT.map((p,j)=>({p,X:W/2-x.measureText(p).width/2,y:H/2+(j-1)*lh+S*.8,S}))};
-const masks=new Map(),mask=(c,r,cell,W,H)=>{const id=[c,r,cell].join();if(masks.has(id))return masks.get(id);const k=surf(c,r),x=k.getContext('2d',{willReadFrequently:true});x.scale(1/cell,1/cell);for(const l of lay(x,W,H)){x.lineWidth=cell*2.4;x.lineJoin='round';x.strokeText(l.p,l.X,l.y);x.fillText(l.p,l.X,l.y)}const d=x.getImageData(0,0,c,r).data,m=Uint8Array.from({length:c*r},(_,i)=>d[i*4+3]>70?1:0);if(document.fonts.check('20px Agrandir'))masks.set(id,m);return m};
+const masks=new Map(),mask=(c,r,cell,W,H)=>{const id=[c,r,cell].join();if(masks.has(id))return masks.get(id);const k=surf(c,r),x=k.getContext('2d',{willReadFrequently:true});x.scale(1/cell,1/cell);for(const l of lay(x,W,H)){x.lineWidth=cell*1.7;x.lineJoin='round';x.strokeText(l.p,l.X,l.y);x.fillText(l.p,l.X,l.y)}const d=x.getImageData(0,0,c,r).data,m=Uint8Array.from({length:c*r},(_,i)=>d[i*4+3]>70?1:0);if(document.fonts.check('20px Agrandir'))masks.set(id,m);return m};
+function headline(x,W,H,fg,e,end){if(e>.5){const out=E(clamp((end-.3)/.45));let k=0;const each=Array.isArray(fg[0])||fg.length>3||fg[0]===undefined;if(!each)x.fillStyle=HXC(fg);for(const l of lay(x,W,H)){let X=l.X;for(const w of l.p.split(/(?<= )/)){const a=E((e-.7-k++*.07)/.6);if(each)x.fillStyle=HXC(fg[k]||[255,255,255]);x.globalAlpha=a*out;x.fillText(w,X,l.y+(1-a)*l.S*.45);X+=x.measureText(w).width}}x.globalAlpha=1}}
+/* which word each pixel sits behind */
+const wmap=new Map(),words=(c,r,cell,W,H)=>{const id=[c,r,cell].join();if(wmap.has(id))return wmap.get(id);const M=mask(c,r,cell,W,H),m=new Uint8Array(c*r),x=surf(8,8).getContext('2d');let k=0;for(const l of lay(x,W,H)){let X=l.X;for(const w of l.p.split(/(?<= )/)){k++;const b=X+x.measureText(w).width,x0=Math.floor(X/cell)-1,x1=Math.ceil(b/cell),y0=Math.floor((l.y-l.S*.95)/cell),y1=Math.ceil((l.y+l.S*.28)/cell);for(let y=Math.max(0,y0);y<Math.min(r,y1);y++)for(let q=Math.max(0,x0);q<Math.min(c,x1);q++)if(M[y*c+q]&&!m[y*c+q])m[y*c+q]=k;X=b}}if(document.fonts.check('20px Agrandir'))wmap.set(id,m);return m};
 /* ---------- one frame ---------- */
 function draw(x,W,H,K,t,n,o={}){const f=film();if(!f.ok)return false;const L=K.L,cell=Math.max(2,Math.round(H/(o.rows||60))),c=Math.ceil(W/cell),r=Math.ceil(H/cell),G=read(c,r,n),u=t%LOOP,e=u-NOISE,end=LOOP-u,show=Math.min(E(e/1.1),E(end/.7)),words=Math.min(E((e-.5)/.6),E((end-.2)/.4)),M=mask(c,r,cell,W,H),sc=G.sc,mark=K.mark,P=K.p,np=P.length,seq=e<0?0:Math.floor(e/2);
  if(GPU.cv.width<W)GPU.cv.width=W;if(GPU.cv.height<H)GPU.cv.height=H;PLUS.w=.12;
@@ -32,7 +35,7 @@ function draw(x,W,H,K,t,n,o={}){const f=film();if(!f.ok)return false;const L=K.L
   rig(put,G,K,c,r,E((e-.9)/1),show,M)});
  x.drawImage(GPU.cv,0,GPU.cv.height-H,W,H,0,0,W,H);
  if(K.rig==='box'||K.rig==='focus')tags(x,G,K,cell,r,E((e-1.5)/.4)*show,t);
- if(e>.5){const out=E(clamp((end-.3)/.45));let k=0;x.fillStyle=HXC(K.fg);for(const l of lay(x,W,H)){let X=l.X;for(const w of l.p.split(/(?<= )/)){const a=E((e-.7-k++*.07)/.6);x.globalAlpha=a*out;x.fillText(w,X,l.y+(1-a)*l.S*.45);X+=x.measureText(w).width}}x.globalAlpha=1}
+ headline(x,W,H,K.fg,e,end);
  return true}
 /* ---------- the tracking ---------- */
 const size=r=>Math.max(3,Math.round(r*.062));
@@ -42,4 +45,4 @@ function rig(put,G,K,c,r,grow,show,M){if(show<.95||K.rig==='off')return;const{P,
 function tags(x,G,K,cell,r,a,t){if(a<.5)return;const{P,T}=G,q=K.rig==='focus'?7:size(r),fs=Math.max(8,cell*2.5),used=lay(x,x.canvas.width,x.canvas.height).map(l=>[l.X,l.y-l.S*.8,x.measureText(l.p).width,l.S]);x.font=`700 ${fs}px NeueBit`;x.textAlign='left';x.textBaseline='middle';P.forEach(([X,Y],i)=>{const nm=T.names[i];if(!nm)return;const C=K.hls?K.hls[i%K.hls.length]:K.hl,s=nm.toUpperCase()+'  '+(.93+.05*Math.sin(t*1.7+i*2)).toFixed(2),w=Math.ceil((x.measureText(s).width+cell*1.2)/cell)*cell,h=cell*3,bx=((X|0)-q)*cell,by=((Y|0)-q)*cell-h;if(by<0||used.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]&&by+h>b[1]))return;used.push([bx,by,w,h]);x.fillStyle=HXC(C);x.fillRect(bx,by,w,h);x.fillStyle=CR(C,[16,8,48])>CR(C,[255,255,255])?'#100830':'#ffffff';x.fillText(s,bx+cell*.6,by+h*.53)})}
 /* the film follows the loop: noise first, then hands, dish and brain */
 function steer(t,still){const f=film();if(!f.ok)return;const el=f.el,u=t%LOOP,e=u-NOISE,want=(2.04+Math.max(0,e))%6;if(still){el.pause();if(Math.abs(el.currentTime-want)>.03&&!el.seeking)el.currentTime=want;return}if(e<0){if(!el.paused)el.pause();if(Math.abs(el.currentTime-want)>.05&&!el.seeking)el.currentTime=want}else{if(el.paused)el.play().catch(()=>{});if(Math.abs(el.currentTime-want)>.3&&Math.abs(el.currentTime-want)<5.6&&!el.seeking)el.currentTime=want}}
-return{make,draw,steer,HX:HXC,LOOP,film}})();
+return{make,draw,steer,HX:HXC,LOOP,film,read,mask,rig,tags,headline,words}})();
