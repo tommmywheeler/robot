@@ -1,7 +1,7 @@
 'use strict';
 /* Variations on the looks that were picked: S15, L17, 40 Parade, T02, and the purple, dots and lime screenshot */
 const{GROUPS,C50}=(()=>{
-const{E,all,stp,at,T,B,p0}=Kit,{soft,far,wire,frame,box}=Simple,{css}=Draw,F=Math.floor,mod=(a,b)=>((a%b)+b)%b,back=x=>{x=clamp(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const{E,all,stp,at,T,B,p0}=Kit,{soft,far,wire,frame,box}=Simple,{css}=Draw,{put,ring,areas,hit,corners,scale}=Label,F=Math.floor,mod=(a,b)=>((a%b)+b)%b,back=x=>{x=clamp(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
 /* two-ink palettes. s: triangle on dark, square in the dark parts, square in the light parts, triangle on light, triangle that slips off the edge, pale */
 const duo=(g,s,fg)=>({g,s,fg,hl:fg,line:s[0]});
 Object.assign(FPAL,{
@@ -25,14 +25,6 @@ Object.assign(FPAL,{
 const two=(q,A,i,x,y,P,o)=>{const m=A.m[i],u=A.u[i],dk=u<(o.cut??.58),j=at(q,x-(o.dx??2),y-(o.dy??0)),on=A.m[j]&&A.u[j]<(o.lim??.8),t=o.turn?o.turn(i,x,y):0,z=o.size?o.size(A.u[j],i,x,y):1;
  q.a[i]=m&&!o.bare?(dk?P.s[1]:P.s[2]):P.g[0];q.s[i]=on&&z>0?q.S.tri:0;q.b[i]=m&&!o.bare?(dk?P.s[0]:P.s[3]):o.bare?(dk?P.s[0]:P.s[1]):P.s[4];q.p[i]=T(z,t)};
 const duoF=(o={})=>q=>{const A=soft(q,1),P=p0(q);all(q,(i,x,y)=>two(q,A,i,x,y,P,o));o.then&&o.then(q,A,P)};
-/* ---------- labels made only of whole pixels ---------- */
-const put=(q,x,y,c)=>{if(x>=0&&y>=0&&x<q.c&&y<q.r){const i=y*q.c+x;q.a[i]=c;q.s[i]=0;if(q.dz)q.dz[i]=0}},
- ring=(q,x,y,R,c,core,fill)=>{for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){const e=Math.max(Math.abs(a),Math.abs(b));if(e===R)put(q,x+a,y+b,c);else if(!a&&!b&&core!==undefined)put(q,x,y,core);else if(fill!==undefined)put(q,x+a,y+b,fill)}};
-const SZ=[[9,8],[8,7],[10,7],[7,7],[8,9]],areas=(q,n=5,k=1)=>{const s=q.r/60*k,L=far(q,16).slice(0,n).map(p=>[p.j,p.x,p.y]);
- /* close-ups have few points, so the middles of the links are labelled too */
- if(L.length<3)for(const[a,b]of q.G.T.l){const A=q.Z.P[a],C=q.Z.P[b];for(const e of[.5,.25,.75]){const x=Math.round(mix(A[0],C[0],e)),y=Math.round(mix(A[1],C[1],e));if(L.length<Math.min(n,4)&&x>4&&y>4&&x<q.c-4&&y<q.r-4&&L.every(l=>Math.hypot(l[1]-x,l[2]-y)>17*s))L.push([L.length,x,y])}}
- return L.map(([j,x,y])=>{const[a,b]=SZ[j%5],w=Math.max(3,Math.round(a*s)),h=Math.max(3,Math.round(b*s));return{j,w,h,x:clamp(x,w+2,q.c-w-3),y:clamp(y,h+2,q.r-h-3)}})},hit=(R,x,y)=>R.find(r=>Math.abs(x-r.x)<=r.w&&Math.abs(y-r.y)<=r.h);
-const corners=(q,r,c,l=3,o=1)=>{for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const X=r.x+a*(r.w+o),Y=r.y+b*(r.h+o);for(let k=0;k<l;k++){put(q,X-a*k,Y,c);put(q,X,Y-b*k,c)}}};
 const quiet=(q,A,i)=>{const P=p0(q);return A.m[i]?P.g[A.u[i]<.5?1:2]:P.g[0]};
 /* ---------- S15 */
 const S=[
@@ -95,8 +87,6 @@ const One=[
 let clock=0;const q0t=()=>clock;One[3][3]=(f=>q=>{clock=q.t;f(q)})(One[3][3]);
 /* ---------- the screenshot */
 const ll=(o={})=>q=>{const A=soft(q,1),P=p0(q),hl=q.K.extra[0],ink=q.K.extra[1];all(q,(i,x,y)=>{const m=A.m[i],u=A.u[i];q.a[i]=m?stp(P.s,u):stp([P.g[1],P.g[0],P.g[2]],q.Z.u[i]);q.b[i]=ink;q.s[i]=q.S.dot;if(o.px)o.px(q,P,i,x,y,m,u)});if(!o.none)far(q,7).forEach(p=>ring(q,p.x,p.y,2,hl,ink,P.s[P.s.length-1]));o.then&&o.then(q,P,hl,ink,A)};
-/* the pixel logo, traced square for square from the screenshot */
-const WORD=['.#########......########.........###.......##.........##########', '###########....##########.......#####......##.........##########', '###.....###...####....####......#####......##.........##........', '##.......##...###......###......##.##......##.........##........', '###...........##........##.....###.###.....##.........##........', '####..........##...............##...##.....##.........#########.', '.########.....##...............##...##.....##.........#########.', '...########...##..............###...###....##.........#########.', '........###...##..............###...###....##.........##........', '.........##...###......###....#########....##.........##........', '###.....###...####....####...###########...##.........##........', '####...####....####..####....##.......##...##.........##........', '.#########......########.....##.......##...#########..##########', '..#######........######......##.......##...#########..##########'],word=new Map(),scale=(c,r)=>{const k=c+'x'+r;if(!word.has(k)){const m=new Uint8Array(c*r),X=Math.round((c-64)/2),Y=Math.round((r-14)/2);WORD.forEach((l,y)=>[...l].forEach((v,x)=>{if(v==='#'&&X+x>=0&&X+x<c)m[(Y+y)*c+X+x]=1}));word.set(k,m)}return word.get(k)};
 const X0=['#dcff50','#150c66'],Sh=[
 ['Your screenshot, moving','Lilac, dots and lime boxes on the landing film.','Lilac lime',ll(),{more:X0,rows:58}],
 ['Triangles instead of dots','Swaps every dot for a small triangle.','Lilac lime',ll({px(q,P,i,x,y,m,u){const s=q.K.extra[1];q.s[i]=q.S.tri;q.b[i]=m?P.s[Math.min(4,F(u*5)+1)]:P.g[u>.5?0:2];q.p[i]=T(m?.95:.7)}}),{more:X0,rows:58}],
