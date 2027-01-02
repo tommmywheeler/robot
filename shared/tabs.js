@@ -14,6 +14,7 @@ const TABS = [
   ['seven.html', 'Multicolour'],
   ['night.html', '1–250'],
   ['next.html', '251–500'],
+  ['picks.html', 'Picks'],
   ['marks.html', 'Marks'],
   ['logo.html', 'Logo'],
   ['shape.html', 'Triangle'],
